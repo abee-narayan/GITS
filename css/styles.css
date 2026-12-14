@@ -934,10 +934,14 @@ ul {
    ========================================================================== */
 .about-layout {
   display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 48px;
-  align-items: start;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 56px;
+  align-items: center;
   margin-bottom: 64px;
+}
+
+.about-content .section__title {
+  margin-bottom: 24px;
 }
 
 .prose p {
