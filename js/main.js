@@ -423,92 +423,6 @@
     els.forEach((el) => observer.observe(el));
   }
 
-  /* ------------------------------------------------------------------------
-     10. Seamless Transparent Dark-Background Logo Processing
-     ------------------------------------------------------------------------ */
-  function initDarkLogoBlend() {
-    const heroWrap = document.querySelector('.hero__logo-blend');
-    const brandWrap = document.querySelector('.brand__logo-wrap');
-    if (!heroWrap && !brandWrap) return;
-
-    const src = (heroWrap?.querySelector('img') || brandWrap?.querySelector('img'))?.getAttribute('src');
-    if (!src) return;
-
-    const img = new Image();
-    img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      try {
-        const w = img.naturalWidth;
-        const h = img.naturalHeight;
-        if (!w || !h) return;
-
-        const canvas = document.createElement('canvas');
-        canvas.width = w;
-        canvas.height = h;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0);
-
-        const imageData = ctx.getImageData(0, 0, w, h);
-        const d = imageData.data;
-        const splitX = Math.floor(w * 0.39);
-
-        for (let y = 0; y < h; y++) {
-          for (let x = 0; x < w; x++) {
-            const idx = (y * w + x) * 4;
-            const r = d[idx];
-            const g = d[idx + 1];
-            const b = d[idx + 2];
-
-            // Distance from pure white (255, 255, 255)
-            const whiteness = Math.min(r, g, b);
-
-            if (x >= splitX) {
-              // Right side: navy typography -> crisp white on transparent
-              const darkness = 255 - (0.299 * r + 0.587 * g + 0.114 * b);
-              if (darkness < 18) {
-                d[idx + 3] = 0;
-              } else {
-                d[idx] = 255;
-                d[idx + 1] = 255;
-                d[idx + 2] = 255;
-                d[idx + 3] = Math.min(255, Math.round((darkness / 175) * 255));
-              }
-            } else {
-              // Left side: keep exact saffron/emerald/gold/crimson petals, key out white background smoothly
-              if (whiteness > 242) {
-                d[idx + 3] = 0;
-              } else if (whiteness > 195) {
-                const alpha = Math.max(0, Math.min(255, Math.round(((242 - whiteness) / 47) * 255)));
-                d[idx + 3] = alpha;
-              }
-            }
-          }
-        }
-
-        ctx.putImageData(imageData, 0, 0);
-        const dataUrl = canvas.toDataURL('image/png');
-
-        if (heroWrap) {
-          const exactImg = heroWrap.querySelector('.hero__logo-exact');
-          if (exactImg) {
-            exactImg.src = dataUrl;
-            heroWrap.classList.add('is-canvas-ready');
-          }
-        }
-        if (brandWrap) {
-          const darkImg = brandWrap.querySelector('.brand__logo-img--dark');
-          if (darkImg) {
-            darkImg.src = dataUrl;
-            brandWrap.classList.add('is-canvas-ready');
-          }
-        }
-      } catch {
-        // On local file:// protocol, gracefully keep the CSS screen-blend fallback
-      }
-    };
-    img.src = src;
-  }
-
   /* Initialize Everything on DOM Ready */
   document.addEventListener('DOMContentLoaded', () => {
     initUtilityBar();
@@ -519,6 +433,5 @@
     initRegistrationModal();
     initUtilities();
     initReveal();
-    initDarkLogoBlend();
   });
 })();

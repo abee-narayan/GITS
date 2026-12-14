@@ -366,20 +366,10 @@ ul {
   display: none;
 }
 
-/* Seamless dark-background logo blend for Dark & High-Contrast modes */
+/* Seamless dark-background logo transparency for Dark & High-Contrast modes */
 [data-theme="dark"] .brand__logo-img--light,
 [data-contrast="high"] .brand__logo-img--light {
   display: none;
-}
-
-[data-theme="dark"] .brand__logo-wrap,
-[data-contrast="high"] .brand__logo-wrap {
-  mix-blend-mode: screen;
-}
-
-[data-theme="dark"] .brand__logo-wrap.is-canvas-ready,
-[data-contrast="high"] .brand__logo-wrap.is-canvas-ready {
-  mix-blend-mode: normal;
 }
 
 [data-theme="dark"] .brand__logo-layer,
@@ -393,7 +383,7 @@ ul {
 [data-theme="dark"] .brand__logo-layer--emblem,
 [data-contrast="high"] .brand__logo-layer--emblem {
   clip-path: inset(0 61% 0 0);
-  filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.18) brightness(1.06);
+  filter: url(#logo-emblem-nobg);
 }
 
 [data-theme="dark"] .brand__logo-layer--text,
@@ -401,25 +391,7 @@ ul {
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 0 39%);
-  filter: invert(1) grayscale(1) contrast(2.4) brightness(1.18);
-}
-
-[data-theme="dark"] .brand__logo-wrap.is-canvas-ready .brand__logo-layer,
-[data-contrast="high"] .brand__logo-wrap.is-canvas-ready .brand__logo-layer {
-  display: none;
-}
-
-[data-theme="dark"] .brand__logo-wrap.is-canvas-ready .brand__logo-img--dark,
-[data-contrast="high"] .brand__logo-wrap.is-canvas-ready .brand__logo-img--dark {
-  display: block;
-  height: 54px;
-  width: auto;
-  mix-blend-mode: normal;
-  filter: none;
-}
-
-.brand__logo-img--dark {
-  display: none;
+  filter: url(#logo-text-white-nobg);
 }
 
 .nav-links {
@@ -647,18 +619,13 @@ ul {
   box-shadow: 0 0 10px var(--gold-400);
 }
 
-/* Seamless Hero Logo Blended Directly onto Dark Navy */
+/* Seamless Hero Logo — True Alpha Background Removal via SVG Color Matrix */
 .hero__logo-blend {
   position: relative;
   display: inline-block;
   width: clamp(290px, 36vw, 430px);
   margin: -24px 0 -8px -46px;
   line-height: 0;
-  mix-blend-mode: screen;
-}
-
-.hero__logo-blend.is-canvas-ready {
-  mix-blend-mode: normal;
 }
 
 .hero__logo-layer {
@@ -671,29 +638,14 @@ ul {
 
 .hero__logo-layer--emblem {
   clip-path: inset(0 61% 0 0);
-  filter: invert(1) hue-rotate(180deg) saturate(1.45) contrast(1.18) brightness(1.06);
+  filter: url(#logo-emblem-nobg);
 }
 
 .hero__logo-layer--text {
   position: absolute;
   inset: 0;
   clip-path: inset(0 0 0 39%);
-  filter: invert(1) grayscale(1) contrast(2.4) brightness(1.18);
-}
-
-.hero__logo-exact {
-  display: none;
-  width: 100%;
-  height: auto;
-  object-fit: contain;
-}
-
-.hero__logo-blend.is-canvas-ready .hero__logo-layer {
-  display: none;
-}
-
-.hero__logo-blend.is-canvas-ready .hero__logo-exact {
-  display: block;
+  filter: url(#logo-text-white-nobg);
 }
 
 .hero__ribbon {

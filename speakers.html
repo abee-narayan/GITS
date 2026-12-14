@@ -9,9 +9,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=3" />
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <defs>
+      <filter id="logo-emblem-nobg" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 -3.0 0 2.55" />
+      </filter>
+      <filter id="logo-text-white-nobg" color-interpolation-filters="sRGB">
+        <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  -0.6 -1.1 -0.6 0 2.05" />
+      </filter>
+    </defs>
+  </svg>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Government & Accessibility Utility Bar -->
@@ -52,38 +62,11 @@
   <header class="navbar">
     <div class="container navbar__inner">
       <a href="index.html" class="brand" aria-label="Global ID-Tech Summit 2027 Home">
-        <svg class="brand__logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <g fill="#F26E1E">
-            <polygon points="60,4 50,19 70,19" transform="rotate(-15 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-40 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-65 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-90 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-115 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-140 60 60)"/>
-            <polygon points="60,4 50,19 70,19" transform="rotate(-165 60 60)"/>
-          </g>
-          <g fill="#138808">
-            <polygon points="60,22 52,35 68,35" transform="rotate(-25 60 60)"/>
-            <polygon points="60,22 52,35 68,35" transform="rotate(-55 60 60)"/>
-            <polygon points="60,22 52,35 68,35" transform="rotate(-85 60 60)"/>
-            <polygon points="60,22 52,35 68,35" transform="rotate(-115 60 60)"/>
-            <polygon points="60,22 52,35 68,35" transform="rotate(-145 60 60)"/>
-          </g>
-          <g fill="#F6C324">
-            <polygon points="60,36 55,44 65,44" transform="rotate(-35 60 60)"/>
-            <polygon points="60,36 55,44 65,44" transform="rotate(-70 60 60)"/>
-            <polygon points="60,36 55,44 65,44" transform="rotate(-105 60 60)"/>
-            <polygon points="60,36 55,44 65,44" transform="rotate(-140 60 60)"/>
-          </g>
-          <circle cx="68" cy="60" r="24" fill="#B91C1C" fill-opacity="0.12"/>
-          <path d="M56 60C56 51.5 62 45 70 45C77.5 45 83 50.5 83 59C83 66.5 78 73 70 75" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
-          <path d="M61 60C61 54.5 65 50 70 50C75 50 78.5 54 78.5 59.5C78.5 64 75 68 70 70" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
-          <path d="M66 60C66 57.5 67.8 55.5 70 55.5C72.4 55.5 74 57.3 74 60C74 62.5 72.5 64.5 70 65.5" stroke="#F87171" stroke-width="2.8" stroke-linecap="round"/>
-        </svg>
-        <div class="brand__wordmark">
-          <span class="brand__title">Global ID-Tech Summit</span>
-          <span class="brand__year">2027 · UIDAI</span>
-        </div>
+        <span class="brand__logo-wrap">
+          <img src="Logo%20id%20tech.jpeg" alt="Global ID Tech Summit 2027" class="brand__logo-img brand__logo-img--light" />
+          <img src="Logo%20id%20tech.jpeg" alt="" aria-hidden="true" class="brand__logo-layer brand__logo-layer--emblem" />
+          <img src="Logo%20id%20tech.jpeg" alt="" aria-hidden="true" class="brand__logo-layer brand__logo-layer--text" />
+        </span>
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
