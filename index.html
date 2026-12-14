@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global ID-Tech Summit 2027 | Organised by UIDAI</title>
+  <meta name="description" content="Global ID-Tech Summit 2027, organised by the Unique Identification Authority of India (UIDAI) on 28 January 2027 in Bengaluru, India. Shaping the Future of Trusted Digital Identity." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Government & Accessibility Utility Bar -->
+  <div class="gov-bar" role="region" aria-label="Government of India & Accessibility Controls">
+    <div class="container gov-bar__inner">
+      <div class="gov-bar__identity">
+        <span class="gov-bar__dot" aria-hidden="true"></span>
+        <span class="gov-bar__text" data-i18n="govBanner">Government of India · Ministry of Electronics &amp; IT (MeitY) · Unique Identification Authority of India (UIDAI)</span>
+        <span class="gov-bar__sep" aria-hidden="true">|</span>
+        <a href="#main-content" class="gov-bar__skip" data-i18n="skipMain">Skip to Main Content</a>
+      </div>
+
+      <div class="gov-bar__controls">
+        <div class="control-group" role="group" aria-label="Language Selector">
+          <button type="button" class="ctrl-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-lang-btn="hi" aria-pressed="false">हिंदी</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Accessibility Controls">
+          <span class="control-label">Accessibility:</span>
+          <button type="button" class="ctrl-btn" id="fontDecrease" aria-label="Decrease text size">A-</button>
+          <button type="button" class="ctrl-btn" id="fontReset" aria-label="Reset text size">A</button>
+          <button type="button" class="ctrl-btn" id="fontIncrease" aria-label="Increase text size">A+</button>
+          <button type="button" class="ctrl-btn ctrl-btn--contrast" id="contrastToggle" aria-pressed="false">Contrast</button>
+        </div>
+
+        <div class="control-group">
+          <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Toggle colour theme" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="Global ID-Tech Summit 2027 Home">
+        <!-- GITS Mandala & Biometric Emblem SVG -->
+        <svg class="brand__logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Outer Saffron Petals (Left Arc) -->
+          <g fill="#F26E1E">
+            <polygon points="60,4 50,19 70,19" transform="rotate(-15 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-40 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-65 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-90 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-115 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-140 60 60)"/>
+            <polygon points="60,4 50,19 70,19" transform="rotate(-165 60 60)"/>
+          </g>
+          <!-- Middle Emerald Petals -->
+          <g fill="#138808">
+            <polygon points="60,22 52,35 68,35" transform="rotate(-25 60 60)"/>
+            <polygon points="60,22 52,35 68,35" transform="rotate(-55 60 60)"/>
+            <polygon points="60,22 52,35 68,35" transform="rotate(-85 60 60)"/>
+            <polygon points="60,22 52,35 68,35" transform="rotate(-115 60 60)"/>
+            <polygon points="60,22 52,35 68,35" transform="rotate(-145 60 60)"/>
+          </g>
+          <!-- Inner Gold Petals -->
+          <g fill="#F6C324">
+            <polygon points="60,36 55,44 65,44" transform="rotate(-35 60 60)"/>
+            <polygon points="60,36 55,44 65,44" transform="rotate(-70 60 60)"/>
+            <polygon points="60,36 55,44 65,44" transform="rotate(-105 60 60)"/>
+            <polygon points="60,36 55,44 65,44" transform="rotate(-140 60 60)"/>
+          </g>
+          <!-- Core Biometric Fingerprint Arcs -->
+          <circle cx="68" cy="60" r="24" fill="#B91C1C" fill-opacity="0.12"/>
+          <path d="M56 60C56 51.5 62 45 70 45C77.5 45 83 50.5 83 59C83 66.5 78 73 70 75" stroke="#DC2626" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M61 60C61 54.5 65 50 70 50C75 50 78.5 54 78.5 59.5C78.5 64 75 68 70 70" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+          <path d="M66 60C66 57.5 67.8 55.5 70 55.5C72.4 55.5 74 57.3 74 60C74 62.5 72.5 64.5 70 65.5" stroke="#F87171" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <div class="brand__wordmark">
+          <span class="brand__title">Global ID-Tech Summit</span>
+          <span class="brand__year">2027 · UIDAI</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link is-active" data-spy="about" data-i18n="navAbout">About</a>
+        <a href="#focus-areas" class="nav-link" data-spy="focus-areas" data-i18n="navFocus">Focus areas</a>
+        <a href="#who-will-attend" class="nav-link" data-spy="who-will-attend" data-i18n="navAttend">Who will attend</a>
+        <a href="agenda.html" class="nav-link">
+          <span data-i18n="navAgenda">Agenda</span>
+          <span class="nav-badge">Soon</span>
+        </a>
+        <a href="speakers.html" class="nav-link">
+          <span data-i18n="navSpeakers">Speakers</span>
+          <span class="nav-badge">Soon</span>
+        </a>
+        <a href="#faq" class="nav-link" data-spy="faq" data-i18n="navFaq">FAQ</a>
+        <a href="#contact" class="nav-link" data-spy="contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn btn--primary" data-open-register data-i18n="registerBtn">Register</button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ====================================================================
+         HERO SECTION
+         ==================================================================== -->
+    <section class="hero" aria-label="Global ID-Tech Summit 2027">
+      <div class="hero__bg-pattern" aria-hidden="true">
+        <div class="hero__grid-overlay"></div>
+        <div class="hero__glow-1"></div>
+        <div class="hero__glow-2"></div>
+        <!-- Subtle Floating Geometric Triangles (Heritage Motif) -->
+        <svg class="hero__triangles" viewBox="0 0 1440 620" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <polygon points="820,60 855,110 795,118" fill="#F26E1E" fill-opacity="0.18"/>
+          <polygon points="960,140 990,115 998,158" fill="#F6C324" fill-opacity="0.22"/>
+          <polygon points="1130,75 1170,100 1122,126" fill="#F26E1E" fill-opacity="0.16"/>
+          <polygon points="1290,130 1326,154 1280,174" fill="#F6C324" fill-opacity="0.2"/>
+          <polygon points="1040,260 1078,242 1068,286" fill="#F26E1E" fill-opacity="0.14"/>
+          <polygon points="1360,290 1396,320 1352,334" fill="#F6C324" fill-opacity="0.18"/>
+          <polygon points="890,410 924,442 878,452" fill="#F6C324" fill-opacity="0.15"/>
+          <polygon points="1210,490 1244,468 1248,512" fill="#F26E1E" fill-opacity="0.18"/>
+          <polygon points="710,515 742,542 700,554" fill="#F6C324" fill-opacity="0.12"/>
+          <circle cx="910" cy="210" r="3" fill="#F6C324" fill-opacity="0.55"/>
+          <circle cx="1185" cy="195" r="3.5" fill="#F26E1E" fill-opacity="0.5"/>
+          <circle cx="1015" cy="375" r="2.5" fill="#F6C324" fill-opacity="0.45"/>
+          <circle cx="1310" cy="425" r="3" fill="#F6C324" fill-opacity="0.45"/>
+        </svg>
+      </div>
+
+      <div class="container hero__inner">
+        <!-- Left Brand & Messaging -->
+        <div>
+          <div class="hero__meta-pill">
+            <span class="dot" aria-hidden="true"></span>
+            <span>28 January 2027 &nbsp;·&nbsp; Bengaluru, India</span>
+          </div>
+
+          <div class="hero__lockup">
+            <!-- Hero Large Emblem -->
+            <svg class="hero__emblem" viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Outer Saffron Petals -->
+              <g fill="#F26E1E">
+                <polygon points="80,4 67,26 93,26" transform="rotate(-12 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-36 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-60 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-84 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-108 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-132 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-156 80 80)"/>
+                <polygon points="80,4 67,26 93,26" transform="rotate(-178 80 80)"/>
+              </g>
+              <!-- Middle Emerald Petals -->
+              <g fill="#15803D">
+                <polygon points="80,29 70,46 90,46" transform="rotate(-24 80 80)"/>
+                <polygon points="80,29 70,46 90,46" transform="rotate(-52 80 80)"/>
+                <polygon points="80,29 70,46 90,46" transform="rotate(-80 80 80)"/>
+                <polygon points="80,29 70,46 90,46" transform="rotate(-108 80 80)"/>
+                <polygon points="80,29 70,46 90,46" transform="rotate(-136 80 80)"/>
+                <polygon points="80,29 70,46 90,46" transform="rotate(-164 80 80)"/>
+              </g>
+              <!-- Inner Gold Petals -->
+              <g fill="#F6C324">
+                <polygon points="80,48 73,59 87,59" transform="rotate(-32 80 80)"/>
+                <polygon points="80,48 73,59 87,59" transform="rotate(-64 80 80)"/>
+                <polygon points="80,48 73,59 87,59" transform="rotate(-96 80 80)"/>
+                <polygon points="80,48 73,59 87,59" transform="rotate(-128 80 80)"/>
+                <polygon points="80,48 73,59 87,59" transform="rotate(-160 80 80)"/>
+              </g>
+              <!-- Biometric Fingerprint Spiral Core -->
+              <circle cx="94" cy="80" r="34" fill="#991B1B" fill-opacity="0.28"/>
+              <path d="M72 80C72 67 81 57 94 57C106 57 115 66 115 79C115 91 107 101 94 104" stroke="#DC2626" stroke-width="4.2" stroke-linecap="round"/>
+              <path d="M79 80C79 71 85.5 64 94 64C102 64 108 70 108 79.5C108 87.5 102.5 94 94 96.5" stroke="#EF4444" stroke-width="3.8" stroke-linecap="round"/>
+              <path d="M86 80C86 75 89.5 71 94 71C98.5 71 101.5 74.5 101.5 79.5C101.5 84 98.5 87.5 94 89" stroke="#F87171" stroke-width="3.4" stroke-linecap="round"/>
+              <path d="M92 80C92 78.5 93 77.5 94.5 77.5C96 77.5 96.8 78.8 96.8 80.5C96.8 82 95.8 83 94.2 83.5" stroke="#FCA5A5" stroke-width="2.8" stroke-linecap="round"/>
+            </svg>
+
+            <div>
+              <h1 class="hero__title">
+                Global<br />ID-Tech<br />Summit
+                <span class="hero__title-year">2027</span>
+              </h1>
+            </div>
+          </div>
+
+          <div class="hero__ribbon" data-i18n="heroTagline">Shaping the Future of Trusted Digital Identity</div>
+
+          <p class="hero__lead">
+            Organised by the Unique Identification Authority of India (UIDAI), uniting governments, technology pioneers, and international institutions to architect the next era of biometric trust, AI accountability, and cross-border interoperability.
+          </p>
+
+          <div class="hero__cta-row">
+            <button type="button" class="btn btn--primary btn--lg" data-open-register>
+              <span data-i18n="heroCtaPrimary">Register Interest</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+            <a href="#focus-areas" class="btn btn--glass btn--lg" data-i18n="heroCtaSecondary">Explore Focus Areas</a>
+            <a href="agenda.html" class="btn btn--glass btn--lg">View Agenda</a>
+          </div>
+        </div>
+
+        <!-- Right Countdown & Summit Snapshot Panel -->
+        <div class="hero__panel">
+          <div class="hero__panel-header">
+            <span class="hero__panel-eyebrow">Countdown to Opening</span>
+            <span class="hero__panel-date">28 Jan 2027 · 10:00 IST</span>
+          </div>
+
+          <div class="countdown" role="timer" aria-live="off" aria-label="Countdown to Global ID-Tech Summit 2027">
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-days">44</div>
+              <div class="countdown__label">Days</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-hours">22</div>
+              <div class="countdown__label">Hours</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-minutes">36</div>
+              <div class="countdown__label">Minutes</div>
+            </div>
+            <div class="countdown__unit">
+              <div class="countdown__num" id="cd-seconds">05</div>
+              <div class="countdown__label">Seconds</div>
+            </div>
+          </div>
+
+          <p class="countdown__caption">to 28 January 2027, 10:00 IST · Bengaluru, India</p>
+
+          <div class="hero__highlights">
+            <div class="hero__stat">
+              <div class="hero__stat-label">Organiser</div>
+              <div class="hero__stat-value">UIDAI · MeitY</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-label">Host City</div>
+              <div class="hero__stat-value">Bengaluru, India</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-label">Working Groups</div>
+              <div class="hero__stat-value">3 Core Pillars</div>
+            </div>
+            <div class="hero__stat">
+              <div class="hero__stat-label">Format</div>
+              <div class="hero__stat-value">Global Summit</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="tricolor-rule" aria-hidden="true"></div>
+
+    <!-- ====================================================================
+         ABOUT THE SUMMIT
+         ==================================================================== -->
+    <section id="about" data-nav-section="about" class="section">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Overview</span>
+          <h2 class="section__title" data-i18n="aboutHeading">About the Summit</h2>
+        </div>
+
+        <div class="about-layout reveal">
+          <div class="prose">
+            <p>
+              The Global ID-Tech Summit 2027, organised by the Unique Identification Authority of India (UIDAI), brings together governments, technology leaders, researchers, development institutions and the global digital identity community to explore the future of trusted digital identity.
+            </p>
+            <p>
+              Over the past decades, identity systems have evolved along two largely separate tracks. While biometric-based digital identity has transformed identity verification in the physical world, online identity has continued to rely largely on passwords, one-time passwords and other conventional authentication mechanisms.
+            </p>
+            <p>
+              With the rapid advancement of Artificial Intelligence, this distinction is becoming increasingly important. Establishing human identity, verifying digital interactions, authorising AI agents and ensuring accountability in an interconnected world are emerging as critical challenges.
+            </p>
+            <p>
+              Drawing on India's experience in building population-scale biometric digital identity infrastructure, the summit will explore how biometrics, AI, cybersecurity and global interoperability can shape the next generation of trusted identity ecosystems.
+            </p>
+            <p>
+              The summit aims to foster international dialogue, exchange knowledge and build collaborations towards a more secure, inclusive and interoperable digital future.
+            </p>
+          </div>
+
+          <aside class="about-aside" aria-label="Summit Highlights">
+            <div class="about-aside__kicker">Population-Scale Perspective</div>
+            <h3 class="about-aside__heading">Bridging Physical Trust &amp; Digital Ecosystems</h3>
+            <ul class="about-aside__list">
+              <li class="about-aside__item">
+                <div class="about-aside__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                </div>
+                <div>
+                  <strong>28 January 2027</strong>
+                  <span>Opening at 10:00 IST</span>
+                </div>
+              </li>
+              <li class="about-aside__item">
+                <div class="about-aside__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                </div>
+                <div>
+                  <strong>Bengaluru, India</strong>
+                  <span>India's Global Technology Hub</span>
+                </div>
+              </li>
+              <li class="about-aside__item">
+                <div class="about-aside__icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <div>
+                  <strong>International Convening</strong>
+                  <span>National ID Authorities, DPI &amp; AI Leaders</span>
+                </div>
+              </li>
+            </ul>
+          </aside>
+        </div>
+
+        <!-- 4 Core Objective Cards (01 - 04) -->
+        <div class="themes-grid">
+          <article class="theme-card reveal">
+            <div class="theme-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+              </div>
+              <span class="theme-card__num">01</span>
+            </div>
+            <h3 class="theme-card__title">Reimagining Identity for the AI Era</h3>
+            <p class="theme-card__desc">
+              Explore how artificial intelligence is transforming identity verification and why establishing human identity and trust in digital interactions is becoming increasingly important.
+            </p>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+              </div>
+              <span class="theme-card__num">02</span>
+            </div>
+            <h3 class="theme-card__title">Biometrics Across Physical and Digital Worlds</h3>
+            <p class="theme-card__desc">
+              Examine how biometric technologies can strengthen identity assurance, enable human verification and address emerging challenges in an AI-driven world.
+            </p>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              </div>
+              <span class="theme-card__num">03</span>
+            </div>
+            <h3 class="theme-card__title">Building Trust, Security and Accountability</h3>
+            <p class="theme-card__desc">
+              Explore identity-based authorisation for AI agents, accountability in autonomous interactions and stronger cybersecurity through trusted identity infrastructure.
+            </p>
+          </article>
+
+          <article class="theme-card reveal">
+            <div class="theme-card__top">
+              <div class="icon-badge" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              </div>
+              <span class="theme-card__num">04</span>
+            </div>
+            <h3 class="theme-card__title">Towards a Globally Interoperable Identity Ecosystem</h3>
+            <p class="theme-card__desc">
+              Bring together perspectives on verifiable credentials, digital wallets, common standards and cross-border identity verification to enable trusted interactions across countries and platforms.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WHY NOW — THE CHANGING IDENTITY LANDSCAPE
+         ==================================================================== -->
+    <section class="section section--subtle" aria-labelledby="why-now-heading">
+      <div class="container why-now-grid">
+        <div class="reveal">
+          <span class="eyebrow">The Inflection Point</span>
+          <h2 class="section__title" id="why-now-heading" data-i18n="whyHeading">Why now? The changing identity landscape</h2>
+          <div class="prose">
+            <p>
+              Identity systems are at an inflection point. Biometric-based digital identity has transformed identity verification in the physical world, while online identity has largely relied on passwords, one-time passwords and similar mechanisms.
+            </p>
+            <p>
+              As AI changes digital interactions, the ability to establish human identity, verify authority, authenticate digital interactions and ensure accountability is becoming increasingly important.
+            </p>
+            <p>
+              The summit will bring the global community together to explore these challenges through three focus areas: Biometrics; AI &amp; Cybersecurity; and Global Interoperability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Visual Convergence Diagram -->
+        <div class="convergence-card reveal" aria-label="Identity Convergence Diagram">
+          <div class="convergence-card__title">Two Tracks Converging in the AI Era</div>
+
+          <div class="track-row">
+            <div class="track-box">
+              <div class="track-box__tag">Track 01 · Physical</div>
+              <h4>Biometric Digital ID</h4>
+              <p>High-assurance, population-scale verification transforming physical service delivery.</p>
+            </div>
+            <div class="track-box">
+              <div class="track-box__tag track-box__tag--alt">Track 02 · Online</div>
+              <h4>Conventional Auth</h4>
+              <p>Passwords, OTPs, and fragmented mechanisms challenged by AI &amp; synthetic actors.</p>
+            </div>
+          </div>
+
+          <div class="track-bridge" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+          </div>
+
+          <div class="track-converge">
+            <div class="track-converge__label">Global ID-Tech Summit 2027</div>
+            <h4>Next-Generation Trusted Identity Infrastructure</h4>
+            <div class="track-pills">
+              <span class="track-pill">Biometrics</span>
+              <span class="track-pill">AI &amp; Cybersecurity</span>
+              <span class="track-pill">Global Interoperability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FOCUS AREAS — THREE PILLARS / WORKING GROUPS
+         ==================================================================== -->
+    <section id="focus-areas" data-nav-section="focus-areas" class="section">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Focus Areas</span>
+          <h2 class="section__title" data-i18n="pillarsHeading">Three Pillars Shaping the Future of Trusted Digital Identity</h2>
+          <p class="section__subtitle">
+            The summit will bring together global experts, policymakers, technology leaders and researchers across three key areas shaping the future of digital identity. Through focused working-group discussions, participants will explore emerging challenges, exchange experiences and identify opportunities for international collaboration.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <!-- Working Group 1 -->
+          <article class="pillar-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+            </div>
+            <div class="pillar-card__wg">Working Group 1</div>
+            <h3 class="pillar-card__title">Biometrics</h3>
+            <p class="pillar-card__sub">Establishing Trust in the Physical and Digital Worlds</p>
+            <p class="pillar-card__body">
+              Biometrics have transformed how individuals establish their identity in the physical world. With the growing sophistication of AI-generated identities, deepfakes and synthetic interactions, their role in the digital world is becoming equally significant.
+            </p>
+            <div class="pillar-card__topics-label">Key Discussion Areas</div>
+            <ul class="topic-list">
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Evolution of biometric technologies and emerging modalities</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Biometric identity verification across physical and digital environments</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Liveness detection and presentation-attack detection</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Responsible and ethical use of biometrics</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Accuracy, accessibility and inclusion in biometric systems</span></li>
+            </ul>
+          </article>
+
+          <!-- Working Group 2 -->
+          <article class="pillar-card pillar-card--indigo reveal">
+            <div class="icon-badge icon-badge--indigo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M2 9h2"/><path d="M20 15h2"/><path d="M20 9h2"/><path d="M9 2v2"/><path d="M9 20v2"/></svg>
+            </div>
+            <div class="pillar-card__wg">Working Group 2</div>
+            <h3 class="pillar-card__title">AI &amp; Cybersecurity</h3>
+            <p class="pillar-card__sub">Building Trust and Accountability in an AI-Driven World</p>
+            <p class="pillar-card__body">
+              As AI agents increasingly perform tasks and access services on behalf of individuals, establishing identity, authority and accountability becomes critical. Trusted identity infrastructure can play an important role in enabling secure and responsible AI interactions.
+            </p>
+            <div class="pillar-card__topics-label">Key Discussion Areas</div>
+            <ul class="topic-list">
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Identity and authorisation frameworks for AI agents</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Accountability and traceability in agentic AI interactions</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Human-to-agent and agent-to-agent trust frameworks</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Strengthening cybersecurity through identity-based assurance</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Addressing deepfakes, synthetic identities and AI-enabled fraud</span></li>
+            </ul>
+          </article>
+
+          <!-- Working Group 3 -->
+          <article class="pillar-card pillar-card--emerald reveal">
+            <div class="icon-badge icon-badge--emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div class="pillar-card__wg">Working Group 3</div>
+            <h3 class="pillar-card__title">Global Interoperability</h3>
+            <p class="pillar-card__sub">Enabling Trusted Identity Across Borders</p>
+            <p class="pillar-card__body">
+              The internet operates without geographical boundaries, yet identity verification and credential exchange remain fragmented across countries and platforms. Interoperable digital identity systems can help bridge this gap and enable trusted digital interactions across borders.
+            </p>
+            <div class="pillar-card__topics-label">Key Discussion Areas</div>
+            <ul class="topic-list">
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Interoperability between national digital identity systems</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Verifiable credentials and digital wallets</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Cross-border identity verification and credential exchange</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>International standards, trust registries and governance frameworks</span></li>
+              <li class="topic-item"><span class="topic-item__bullet" aria-hidden="true"></span><span>Privacy-preserving verification and user control</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         WHO WILL ATTEND
+         ==================================================================== -->
+    <section id="who-will-attend" data-nav-section="who-will-attend" class="section section--subtle">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Global Community</span>
+          <h2 class="section__title" data-i18n="attendHeading">Bringing Together the Global Digital Identity Community</h2>
+          <p class="section__subtitle">
+            The summit will convene a diverse community of stakeholders working at the intersection of digital identity, emerging technologies, cybersecurity and digital public infrastructure.
+          </p>
+        </div>
+
+        <div class="stakeholders-grid reveal">
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg></span>
+            <span>Governments &amp; National ID Authorities</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span>
+            <span>Digital Public Infrastructure Leaders</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            <span>International Development Institutions</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg></span>
+            <span>Technology &amp; Identity Solution Providers</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg></span>
+            <span>Biometrics &amp; Authentication Experts</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            <span>AI &amp; Cybersecurity Specialists</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+            <span>Academia &amp; Research Institutions</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
+            <span>Standards Bodies &amp; Open-Source Communities</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg></span>
+            <span>Digital Wallet &amp; Verifiable Credential Ecosystem</span>
+          </div>
+          <div class="stakeholder-chip">
+            <span class="stakeholder-chip__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+            <span>Global Digital Identity Practitioners</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         EXPECTED OUTCOMES + PROGRAMME/SPEAKERS PREVIEW STRIP
+         ==================================================================== -->
+    <section class="section" aria-labelledby="outcomes-heading">
+      <div class="container">
+        <div class="section__header reveal">
+          <span class="eyebrow">Impact</span>
+          <h2 class="section__title" id="outcomes-heading" data-i18n="outcomesHeading">Expected outcomes</h2>
+          <p class="section__subtitle">
+            The summit aims to foster international dialogue, exchange knowledge and build collaborations towards a more secure, inclusive and interoperable digital future.
+          </p>
+        </div>
+
+        <div class="outcomes-grid">
+          <article class="outcome-card reveal">
+            <div class="icon-badge" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>
+            </div>
+            <div class="outcome-card__tag">Biometrics</div>
+            <h3 class="outcome-card__title">Trusted verification across worlds</h3>
+            <p class="outcome-card__desc">
+              Explore opportunities and challenges in leveraging biometrics for trusted identity verification across physical and digital ecosystems.
+            </p>
+          </article>
+
+          <article class="outcome-card reveal">
+            <div class="icon-badge icon-badge--indigo" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M15 2v2"/><path d="M15 20v2"/><path d="M2 15h2"/><path d="M20 9h2"/></svg>
+            </div>
+            <div class="outcome-card__tag">AI &amp; Cybersecurity</div>
+            <h3 class="outcome-card__title">Trusted AI interactions</h3>
+            <p class="outcome-card__desc">
+              Identify approaches to building trusted AI interactions through identity, authorisation and stronger cybersecurity frameworks.
+            </p>
+          </article>
+
+          <article class="outcome-card reveal">
+            <div class="icon-badge icon-badge--emerald" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <div class="outcome-card__tag">Global Interoperability</div>
+            <h3 class="outcome-card__title">International collaboration</h3>
+            <p class="outcome-card__desc">
+              Identify opportunities for international collaboration towards interoperable digital identity ecosystems.
+            </p>
+          </article>
+        </div>
+
+        <!-- Dedicated Links to New Coming Soon Pages -->
+        <div class="explore-strip reveal">
+          <a href="agenda.html" class="explore-card">
+            <div>
+              <span class="explore-card__badge">● Coming Soon · Programme</span>
+              <h3>Summit Agenda</h3>
+              <p>Preview the upcoming plenary sessions, three working-group tracks, and live DPI technology showcases.</p>
+            </div>
+            <span class="explore-card__arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a href="speakers.html" class="explore-card">
+            <div>
+              <span class="explore-card__badge">● Coming Soon · Lineup</span>
+              <h3>Distinguished Speakers</h3>
+              <p>Stay tuned for announcements of global policymakers, national ID heads, and AI &amp; biometrics leaders.</p>
+            </div>
+            <span class="explore-card__arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FREQUENTLY ASKED QUESTIONS
+         ==================================================================== -->
+    <section id="faq" data-nav-section="faq" class="section section--subtle">
+      <div class="container">
+        <div class="section__header section__header--center reveal">
+          <span class="eyebrow">Information Desk</span>
+          <h2 class="section__title" data-i18n="faqHeading">Frequently asked questions</h2>
+          <p class="section__subtitle">Key details on participation, themes, registration, and institutional collaboration.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What is the Global ID-Tech Summit 2027?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                The Global ID-Tech Summit 2027 is an international convening organised by the Unique Identification Authority of India (UIDAI). It brings together governments, national ID authorities, researchers, technology leaders, and international development institutions to shape the next generation of trusted digital identity ecosystems.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>When and where will the summit take place?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                The summit is scheduled to commence on <strong>28 January 2027 at 10:00 IST</strong> in <strong>Bengaluru, India</strong>. Detailed venue logistics and the full session schedule will be published shortly on the <a href="agenda.html" style="color: var(--saffron-500); text-decoration: underline;">Agenda page</a>.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>What are the key themes of the summit?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                Discussions are structured around three core working-group pillars: <strong>1) Biometrics</strong> (establishing trust across physical and digital worlds), <strong>2) AI &amp; Cybersecurity</strong> (authorisation, accountability, and defending against deepfakes &amp; synthetic fraud), and <strong>3) Global Interoperability</strong> (verifiable credentials, digital wallets, and cross-border standards).
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>Who should attend the summit?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                The summit welcomes representatives from governments and national ID authorities, Digital Public Infrastructure (DPI) leaders, international development institutions, biometrics and authentication experts, AI &amp; cybersecurity specialists, academia, standards bodies, open-source communities, and verifiable credential ecosystem practitioners.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How can I register for the summit?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                You can submit your registration interest directly by clicking the <strong>Register</strong> button in the navigation bar. Once submitted, the Global ID-Tech Summit Secretariat will follow up with formal accreditation instructions and programme updates.
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-trigger" aria-expanded="false">
+              <span>How can organisations participate or collaborate?</span>
+              <span class="faq-icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </span>
+            </button>
+            <div class="faq-panel">
+              <div class="faq-panel__inner">
+                Organisations interested in working-group participation, institutional partnerships, technology showcases, or media collaboration are invited to contact the Global ID-Tech Summit Secretariat directly at <a href="mailto:globalidtechsummit@uidai.net.in" style="color: var(--saffron-500); text-decoration: underline;">globalidtechsummit@uidai.net.in</a>.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ====================================================================
+       CONTACT / ABOUT UIDAI & FOOTER
+       ==================================================================== -->
+  <footer id="contact" data-nav-section="contact" class="site-footer">
+    <div class="tricolor-rule" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-top">
+        <!-- Left: About UIDAI -->
+        <div>
+          <h2 class="footer-heading">About UIDAI</h2>
+          <div class="footer-prose">
+            <p>
+              The Unique Identification Authority of India (UIDAI) is a statutory authority established under the Aadhaar Act, 2016, under the Ministry of Electronics and Information Technology, Government of India.
+            </p>
+            <p>
+              UIDAI is responsible for the issuance and management of Aadhaar, India's digital identity programme, which has transformed identity verification through the use of biometric and demographic technologies.
+            </p>
+            <p>
+              Over the years, Aadhaar has demonstrated how technology-enabled identity infrastructure can support inclusion, accessibility and trusted digital service delivery at population scale.
+            </p>
+            <p>
+              Through the Global ID-Tech Summit, UIDAI seeks to bring together the global identity community to exchange knowledge, explore emerging technologies and foster international collaboration towards the next generation of trusted digital identity systems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Connect with Secretariat -->
+        <div class="footer-col--divider">
+          <h2 class="footer-heading">Connect With the Global ID-Tech Summit Secretariat</h2>
+          <div class="footer-prose">
+            <p>
+              For enquiries related to participation, registration, partnerships, media and other summit-related matters, please get in touch with the Global ID-Tech Summit Secretariat.
+            </p>
+          </div>
+
+          <div class="secretariat-card">
+            <div class="secretariat-card__label">Global ID-Tech Summit Secretariat</div>
+            <div class="secretariat-card__row">
+              <a href="mailto:globalidtechsummit@uidai.net.in" class="secretariat-card__email">globalidtechsummit@uidai.net.in</a>
+              <button type="button" class="copy-btn" data-copy-email="globalidtechsummit@uidai.net.in">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-venue-box">
+            <div class="venue-mini">
+              <span>Summit Date</span>
+              <strong>28 January 2027</strong>
+            </div>
+            <div class="venue-mini">
+              <span>Host City</span>
+              <strong>Bengaluru, India</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-bottom__row">
+          <nav class="footer-nav" aria-label="Footer Navigation">
+            <a href="#about">About the Summit</a>
+            <span aria-hidden="true">·</span>
+            <a href="#focus-areas">Focus Areas</a>
+            <span aria-hidden="true">·</span>
+            <a href="agenda.html">Agenda</a>
+            <span aria-hidden="true">·</span>
+            <a href="speakers.html">Speakers</a>
+            <span aria-hidden="true">·</span>
+            <a href="#faq">FAQs</a>
+            <span aria-hidden="true">·</span>
+            <a href="#contact">Contact Us</a>
+            <span aria-hidden="true">·</span>
+            <a href="#contact">Privacy Policy</a>
+          </nav>
+
+          <div class="footer-socials" aria-label="UIDAI Social Channels">
+            <a href="#" class="social-link" aria-label="X (Twitter)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Facebook">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="YouTube">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-legal">
+          <p><strong>Global ID-Tech Summit 2027</strong> · Organised by the Unique Identification Authority of India (UIDAI) · 28 January 2027 | Bengaluru, India</p>
+          <p>&copy; 2027 Unique Identification Authority of India (UIDAI). All Rights Reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       REGISTRATION INTEREST MODAL
+       ==================================================================== -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title" id="registerModalTitle">Register Interest</h2>
+          <p class="modal__sub">Global ID-Tech Summit 2027 · 28 Jan 2027, Bengaluru</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form class="form-grid" id="registerForm">
+        <div class="form-field">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" name="name" placeholder="Dr. / Mr. / Ms. Full Name" required />
+        </div>
+        <div class="form-field">
+          <label for="regEmail">Official Email Address *</label>
+          <input type="email" id="regEmail" name="email" placeholder="name@organisation.org" required />
+        </div>
+        <div class="form-field">
+          <label for="regOrg">Organisation / Ministry / Institution *</label>
+          <input type="text" id="regOrg" name="organisation" placeholder="e.g., National ID Authority / Research Institute" required />
+        </div>
+        <div class="form-field">
+          <label for="regGroup">Primary Working Group of Interest</label>
+          <select id="regGroup" name="workingGroup">
+            <option value="wg1">WG1 — Biometrics Across Physical &amp; Digital Worlds</option>
+            <option value="wg2">WG2 — AI &amp; Cybersecurity</option>
+            <option value="wg3">WG3 — Global Interoperability</option>
+            <option value="all">All Plenary &amp; Working Group Sessions</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; margin-top: 6px;">Submit Registration Interest</button>
+      </form>
+
+      <div class="modal__success" id="registerSuccess">
+        <div class="modal__success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px;">Registration Interest Received</h3>
+        <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px;">
+          Thank you for expressing your interest in the Global ID-Tech Summit 2027. The Secretariat will share formal accreditation details and programme updates shortly.
+        </p>
+        <button type="button" class="btn btn--outline" id="registerResetBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
