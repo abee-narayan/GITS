@@ -30,6 +30,15 @@
   --bg-page: #ffffff;
   --bg-subtle: #f4f7fb;
   --bg-muted: #ebf1f8;
+  --bg-warm-start: #faf6ef;
+  --bg-warm-end: #f2eadc;
+  --bg-warm-glow-1: rgba(242, 110, 30, 0.06);
+  --bg-warm-glow-2: rgba(246, 195, 36, 0.08);
+  --bg-focus-start: #f8f4ec;
+  --bg-focus-end: #f0e9dc;
+  --bg-focus-glow-1: rgba(242, 110, 30, 0.055);
+  --bg-focus-glow-2: rgba(37, 99, 235, 0.045);
+  --bg-focus-glow-3: rgba(19, 136, 8, 0.05);
   --bg-card: #ffffff;
   --bg-card-hover: #ffffff;
   --bg-navbar: #ffffff;
@@ -69,6 +78,15 @@
   --bg-page: #061020;
   --bg-subtle: #0a182e;
   --bg-muted: #0f213d;
+  --bg-warm-start: #081529;
+  --bg-warm-end: #0c1d36;
+  --bg-warm-glow-1: rgba(242, 110, 30, 0.08);
+  --bg-warm-glow-2: rgba(246, 195, 36, 0.06);
+  --bg-focus-start: #081426;
+  --bg-focus-end: #0d1e38;
+  --bg-focus-glow-1: rgba(242, 110, 30, 0.08);
+  --bg-focus-glow-2: rgba(37, 99, 235, 0.08);
+  --bg-focus-glow-3: rgba(22, 163, 74, 0.07);
   --bg-card: #0d1d36;
   --bg-card-hover: #122645;
   --bg-navbar: rgba(7, 20, 40, 0.92);
@@ -95,6 +113,15 @@
   --bg-page: #000000;
   --bg-subtle: #0a0a0a;
   --bg-muted: #141414;
+  --bg-warm-start: #000000;
+  --bg-warm-end: #000000;
+  --bg-warm-glow-1: transparent;
+  --bg-warm-glow-2: transparent;
+  --bg-focus-start: #000000;
+  --bg-focus-end: #000000;
+  --bg-focus-glow-1: transparent;
+  --bg-focus-glow-2: transparent;
+  --bg-focus-glow-3: transparent;
   --bg-card: #000000;
   --bg-card-hover: #121212;
   --bg-navbar: #000000;
@@ -785,6 +812,7 @@ ul {
   font-family: var(--font-display);
   font-size: 0.92rem;
   font-weight: 700;
+  line-height: 1.35;
   color: #ffffff;
 }
 
@@ -807,6 +835,46 @@ ul {
   background-color: var(--bg-subtle);
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
+}
+
+.section--warm {
+  background:
+    radial-gradient(ellipse 65% 50% at 8% 12%, var(--bg-warm-glow-1), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 92% 85%, var(--bg-warm-glow-2), transparent 70%),
+    linear-gradient(180deg, var(--bg-warm-start) 0%, var(--bg-warm-end) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section--warm .theme-card {
+  box-shadow: var(--shadow-xs);
+}
+
+.section--warm .eyebrow {
+  color: var(--saffron-600);
+}
+
+.section--focus {
+  background:
+    radial-gradient(ellipse 42% 55% at 10% 35%, var(--bg-focus-glow-1), transparent 70%),
+    radial-gradient(ellipse 44% 50% at 50% 15%, var(--bg-focus-glow-2), transparent 70%),
+    radial-gradient(ellipse 42% 55% at 90% 45%, var(--bg-focus-glow-3), transparent 70%),
+    linear-gradient(180deg, var(--bg-focus-start) 0%, var(--bg-focus-end) 100%);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section--focus .pillar-card {
+  box-shadow: var(--shadow-sm);
+}
+
+.section--focus .eyebrow {
+  color: var(--saffron-600);
+}
+
+[data-theme="dark"] .section--warm .eyebrow,
+[data-contrast="high"] .section--warm .eyebrow,
+[data-theme="dark"] .section--focus .eyebrow,
+[data-contrast="high"] .section--focus .eyebrow {
+  color: var(--saffron-500);
 }
 
 .section__header {
