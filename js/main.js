@@ -423,6 +423,49 @@
     els.forEach((el) => observer.observe(el));
   }
 
+  /* ------------------------------------------------------------------------
+     10. Subtle Backdrop Vortex Parallax (Respects prefers-reduced-motion)
+     ------------------------------------------------------------------------ */
+  function initHeroVortexMotion() {
+    const vortex = document.getElementById('heroVortex');
+    if (!vortex || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const hero = vortex.closest('.hero, .cs-hero');
+    if (!hero) return;
+
+    let rafId = null;
+    let targetX = 0;
+    let targetY = 0;
+
+    function update() {
+      rafId = null;
+      const scrollShift = Math.min(window.scrollY * 0.08, 42);
+      vortex.style.transform = `translate3d(${targetX}px, ${targetY + scrollShift}px, 0) scale(1.03)`;
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(update);
+    }
+
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / rect.width - 0.5;
+      const ny = (e.clientY - rect.top) / rect.height - 0.5;
+      targetX = Math.round(nx * -14 * 10) / 10;
+      targetY = Math.round(ny * -10 * 10) / 10;
+      schedule();
+    }, { passive: true });
+
+    hero.addEventListener('pointerleave', () => {
+      targetX = 0;
+      targetY = 0;
+      schedule();
+    }, { passive: true });
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    update();
+  }
+
   /* Initialize Everything on DOM Ready */
   document.addEventListener('DOMContentLoaded', () => {
     initUtilityBar();
@@ -433,5 +476,6 @@
     initRegistrationModal();
     initUtilities();
     initReveal();
+    initHeroVortexMotion();
   });
 })();
