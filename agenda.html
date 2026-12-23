@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=8" />
-  <link rel="stylesheet" href="css/agenda.css?v=2" />
+  <link rel="stylesheet" href="css/agenda.css?v=3" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -169,27 +169,68 @@
         </header>
 
         <!-- ================================================================
-             INTERACTIVE TRACK FILTER & A4 PRINT UTILITY BAR (WEB ONLY)
+             SUMMIT DAY & ACCESS SWITCHER (WEB ONLY)
              ================================================================ -->
-        <div class="agenda-toolbar no-print" role="region" aria-label="Programme View Controls">
-          <div class="agenda-filters" role="group" aria-label="Filter agenda by programme track">
-            <button type="button" class="agenda-filter-btn is-active" data-agenda-filter="all" aria-pressed="true">Full Programme</button>
-            <button type="button" class="agenda-filter-btn" data-agenda-filter="plenary" aria-pressed="false">Plenary Hall</button>
-            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-a" aria-pressed="false">Breakout A · Interoperability</button>
-            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-b" aria-pressed="false">Breakout B · AI &amp; Cybersecurity</button>
-            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-c" aria-pressed="false">Breakout C · Biometrics</button>
-          </div>
+        <div class="day-switcher no-print" role="tablist" aria-label="Summit Programme Days">
+          <button type="button" class="day-tab is-active" role="tab" id="tabDay28" data-day-tab="28" aria-selected="true" aria-controls="day28Panel">
+            <span class="day-tab__date">28 January 2027</span>
+            <span class="day-tab__label">Public Summit Programme</span>
+          </button>
 
-          <button type="button" class="agenda-print-btn" id="printAgendaBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>Print / Save A4 Programme</span>
+          <button type="button" class="day-tab day-tab--restricted" role="tab" id="tabDay27" data-day-tab="27" aria-selected="false" aria-controls="day27Panel">
+            <span class="day-tab__date">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>27 January 2027</span>
+              <span class="day-tab__pill">Invite Only</span>
+            </span>
+            <span class="day-tab__label">Closed-Door Working Session</span>
           </button>
         </div>
 
         <!-- ================================================================
-             PROGRAMME TIMELINE BODY
+             DAY 28 PANEL — PUBLIC SUMMIT PROGRAMME
              ================================================================ -->
-        <div class="prog-body">
+        <div id="day28Panel" role="tabpanel" aria-labelledby="tabDay28">
+
+          <!-- Institutional Prompt for 27 Jan Closed-Door Delegates -->
+          <div class="cd-callout no-print" role="region" aria-label="27 January Closed-Door Meeting Access">
+            <div class="cd-callout__left">
+              <span class="cd-callout__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
+              <div class="cd-callout__copy">
+                <strong>Are you part of the 27th closed-door meeting?</strong>
+                <span>Invited working-group members, country delegates, and ID'athon jury participants can unlock the restricted 27 January programme using their Delegate Access Code.</span>
+              </div>
+            </div>
+            <button type="button" class="cd-callout__btn" data-open-day27>
+              <span>Access 27 Jan Agenda</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- ================================================================
+               INTERACTIVE TRACK FILTER & A4 PRINT UTILITY BAR (WEB ONLY)
+               ================================================================ -->
+          <div class="agenda-toolbar no-print" role="region" aria-label="Programme View Controls">
+            <div class="agenda-filters" role="group" aria-label="Filter agenda by programme track">
+              <button type="button" class="agenda-filter-btn is-active" data-agenda-filter="all" aria-pressed="true">Full Programme</button>
+              <button type="button" class="agenda-filter-btn" data-agenda-filter="plenary" aria-pressed="false">Plenary Hall</button>
+              <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-a" aria-pressed="false">Breakout A · Interoperability</button>
+              <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-b" aria-pressed="false">Breakout B · AI &amp; Cybersecurity</button>
+              <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-c" aria-pressed="false">Breakout C · Biometrics</button>
+            </div>
+
+            <button type="button" class="agenda-print-btn" id="printAgendaBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span>Print / Save A4 Programme</span>
+            </button>
+          </div>
+
+          <!-- ================================================================
+               PROGRAMME TIMELINE BODY (28 JANUARY 2027)
+               ================================================================ -->
+          <div class="prog-body">
 
           <!-- ==============================================================
                1. PLENARY HALL MORNING PROGRAMME (09:30 – 13:50)
@@ -230,7 +271,7 @@
                     <span class="session__tag">Vision Address</span>
                   </div>
                   <h3 class="session__title">GITS Vision</h3>
-                  <p class="session__speaker"><strong>Shri Saurabh Vijay</strong>, CEO, UIDAI</p>
+                  <p class="session__speaker"><strong>Mr. Saurabh Vijay</strong>, CEO, UIDAI</p>
                 </div>
               </div>
 
@@ -245,7 +286,7 @@
                     <span class="session__tag">Keynote</span>
                   </div>
                   <h3 class="session__title">Keynote: The Future of Digital Trust</h3>
-                  <p class="session__speaker"><strong>Daniel Goldscheider</strong>, CEO – Global Digital Collaboration</p>
+                  <p class="session__speaker"><strong>Mr. Daniel Goldscheider</strong>, CEO, Global Digital Collaboration</p>
                 </div>
               </div>
 
@@ -260,7 +301,7 @@
                     <span class="session__tag">Keynote</span>
                   </div>
                   <h3 class="session__title">Keynote: From Digital Identity to Digital Agency</h3>
-                  <p class="session__speaker"><strong>Dr. Pramod Varma</strong>, CEO – Network for Humanities</p>
+                  <p class="session__speaker"><strong>Dr. Pramod Varma</strong>, Co-founder, Network for Humanity</p>
                 </div>
               </div>
 
@@ -278,17 +319,17 @@
                   <div class="panel-roster">
                     <div class="panel-moderator">
                       <span class="panel-moderator__label">Moderator</span>
-                      <strong>Sanjay Jain</strong>
+                      <strong>Mr. Sanjay Jain</strong>, Director, Gates Foundation
                     </div>
                     <div>
                       <div class="panel-list-label">Panellists</div>
                       <div class="panel-grid">
-                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Abhishek</strong>, DDG UIDAI</span></div>
-                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Anand Acharya</strong>, CTO, Bhutan NDI</span></div>
-                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Florent Tournois</strong>, Director, French Identity <span class="tbc-pill">TBC</span></span></div>
-                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mensuseno</strong>, IKD Indonesia <span class="tbc-pill">TBC</span></span></div>
-                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Ajay Gupta</strong>, Digital Transformation Officer, California DMV</span></div>
-                        <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Yodahe</strong>, FAYDA <span class="tbc-pill">TBC</span></span></div>
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Mr. Abhishek Singh</strong>, DDG, UIDAI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. Anand Acharya</strong>, CTO, Bhutan NDI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Mr. Florent Tournois</strong>, Director, French Identity <span class="tbc-pill">TBC</span></span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mr. Mensuseno</strong>, Directorate General of Population and Civil Registration (Ditjen Dukcapil), Ministry of Home Affairs, Indonesia <span class="tbc-pill">TBC</span></span></div>
+                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Ajay Gupta</strong>, Digital Transformation Officer, California DMV</span></div>
+                        <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Mr. Yodahe Zemichael</strong>, Executive Director, FAYDA <span class="tbc-pill">TBC</span></span></div>
                       </div>
                     </div>
                   </div>
@@ -306,7 +347,7 @@
                     <span class="session__tag">Launches</span>
                   </div>
                   <h3 class="session__title">Launches: Market PoV insights on the ID-Tech sector in India / White paper on the ID-Tech Ecosystem</h3>
-                  <p class="session__speaker"><strong>DDG UIDAI</strong>, <strong>MSC</strong>, <strong>Nasscom</strong></p>
+                  <p class="session__speaker"><strong>Mr. Siljo VK</strong>, DDG, UIDAI &amp; <strong>MSC</strong></p>
                 </div>
               </div>
 
@@ -336,7 +377,7 @@
                     <span class="session__tag">Featured Address</span>
                   </div>
                   <h3 class="session__title">Securing Digital Identity in the Age of Artificial Intelligence</h3>
-                  <p class="session__speaker"><strong>Vivek Raghavan</strong>, Sarvam AI</p>
+                  <p class="session__speaker"><strong>Dr. Vivek Raghavan</strong>, Sarvam AI</p>
                 </div>
               </div>
 
@@ -354,16 +395,16 @@
                   <div class="panel-roster">
                     <div class="panel-moderator">
                       <span class="panel-moderator__label">Moderator</span>
-                      <strong>Vivek Verma</strong>, DDG
+                      <strong>Mr. Vivek Chandra Verma</strong>, DDG, UIDAI
                     </div>
                     <div>
                       <div class="panel-list-label">Panellists</div>
                       <div class="panel-grid">
-                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Alexander</strong>, CEO, GLEIF</span></div>
-                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Vedran Lilac</strong>, Partner, CHYP</span></div>
-                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Tamara Srzentic</strong>, Former Minister Montenegro</span></div>
-                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Gail Godges</strong>, Executive Director OIDF</span></div>
-                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Daniel Goldschider</strong>, CEO, GDC</span></div>
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Mr. Alexandre Kech</strong>, CEO, GLEIF</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. Vedran Lalić</strong>, Partner, CHYP</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Ms. Tamara Srzentic</strong>, Former Minister, Montenegro</span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Ms. Gail Hodges</strong>, Executive Director, OIDF</span></div>
+                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Daniel Goldscheider</strong>, CEO, Global Digital Collaboration</span></div>
                       </div>
                     </div>
                   </div>
@@ -420,7 +461,7 @@
                       <span class="session__tag">Keynote 1</span>
                     </div>
                     <h4 class="session__title">Why Global Interoperability Matters</h4>
-                    <p class="session__speaker"><strong>Vivek Chandra Verma</strong>, DDG UIDAI</p>
+                    <p class="session__speaker"><strong>Mr. Vivek Chandra Verma</strong>, DDG, UIDAI</p>
                   </div>
                 </div>
 
@@ -437,16 +478,16 @@
                     <div class="panel-roster">
                       <div class="panel-moderator">
                         <span class="panel-moderator__label">Moderator</span>
-                        <strong>Shweta Kulluri</strong>, GF
+                        <strong>Ms. Swetha Kolluri</strong>, Gates Foundation
                       </div>
                       <div>
                         <div class="panel-list-label">Panellists</div>
                         <div class="panel-grid">
-                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Damola Owalade</strong> – Finmark Trust</span></div>
-                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Herman Van der Kooij</strong> – FIDES Labs</span></div>
-                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Ramesh</strong> – MOSIP</span></div>
-                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Kunj Bihari Daga</strong> – MSC</span></div>
-                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Felipe Gonzalez</strong> – OECD</span></div>
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Mr. Damola Owolade</strong>, FinMark Trust</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. Herman Van der Kooij</strong>, FIDES Labs</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Mr. Ramesh Narayanan</strong>, CTO, MOSIP</span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mr. Kunj Bihari Daga</strong>, MSC</span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Felipe Gonzalez</strong>, OECD</span></div>
                         </div>
                       </div>
                     </div>
@@ -488,16 +529,16 @@
                     <div class="panel-roster">
                       <div class="panel-moderator">
                         <span class="panel-moderator__label">Moderator</span>
-                        <strong>Lucy Yang</strong> <span class="tbc-pill">TBC</span>
+                        <strong>Ms. Lucy Yang</strong> <span class="tbc-pill">TBC</span>
                       </div>
                       <div>
                         <div class="panel-list-label">Panellists</div>
                         <div class="panel-grid">
-                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Ashish Mittal</strong>, Google</span></div>
-                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Najeeb</strong>, Apple <span class="tbc-pill">TBC</span></span></div>
-                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Prasanna</strong>, Samsung <span class="tbc-pill">TBC</span></span></div>
-                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Nand Kumarum</strong>, DigiLocker <span class="tbc-pill">TBC</span></span></div>
-                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Florent Tournois</strong>, French Identity Wallet <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Mr. Ashish Mittal</strong>, Google</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. Najeeb Abdulrahiman</strong>, Engineering Leader, Apple <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Mr. Prasanna</strong>, Technical Lead, Samsung Wallet <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mr. Nand Kumarum</strong>, CEO, NeGD / DigiLocker <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Florent Tournois</strong>, Director, French Identity Wallet <span class="tbc-pill">TBC</span></span></div>
                         </div>
                       </div>
                     </div>
@@ -527,7 +568,7 @@
                       <span class="session__tag">Keynote</span>
                     </div>
                     <h4 class="session__title">Zero Knowledge Proof</h4>
-                    <p class="session__speaker"><strong>Abhi Selat</strong>, Google</p>
+                    <p class="session__speaker"><strong>Dr. Abhi Shelat</strong>, Google</p>
                   </div>
                 </div>
 
@@ -544,16 +585,16 @@
                     <div class="panel-roster">
                       <div class="panel-moderator">
                         <span class="panel-moderator__label">Moderator</span>
-                        <strong>Barada Prasad Sabut</strong>, UIDAI
+                        <strong>Mr. Barada Prasad Sabut</strong>, Head of Engineering, UIDAI
                       </div>
                       <div>
                         <div class="panel-list-label">Panellists</div>
                         <div class="panel-grid">
-                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Gail Hodges</strong>, OIDF</span></div>
-                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>SasiKumar Ganesan</strong>, Harkx</span></div>
-                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Carston Maple</strong>, Alan Turing Institute <span class="tbc-pill">TBC</span></span></div>
-                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Pam Dixon</strong>, World Privacy Forum <span class="tbc-pill">TBC</span></span></div>
-                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Adam Cooper</strong>, Founder, Next ID</span></div>
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Ms. Gail Hodges</strong>, Executive Director, OIDF</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. SasiKumar Ganesan</strong>, Harkx</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Prof. Carsten Maple</strong>, Alan Turing Institute <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Ms. Pam Dixon</strong>, World Privacy Forum <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Adam Cooper</strong>, Founder, Next ID</span></div>
                         </div>
                       </div>
                     </div>
@@ -600,7 +641,7 @@
                       <span class="session__tag">Welcome</span>
                     </div>
                     <h4 class="session__title">From Aadhaar's First Design Choices to Today's Research Challenges</h4>
-                    <p class="session__speaker"><strong>Prof. Anoop M. Namboodiri</strong>, IIIT-H</p>
+                    <p class="session__speaker"><strong>Prof. Anoop M. Namboodiri</strong>, IIIT Hyderabad</p>
                   </div>
                 </div>
 
@@ -666,13 +707,13 @@
                       <div>
                         <div class="panel-list-label">Participating Speakers</div>
                         <div class="panel-grid">
-                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Prof. Anoop Namboodiri</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Prof. Mayank Vatsa</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Naama Ben-Zvi</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Ted Dunstone</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Jay Meier</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Lenah Chacha</strong></span></div>
-                          <div class="panel-member"><span class="panel-member__num">07</span><span><strong>Nivene Albert</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Prof. Anoop M. Namboodiri</strong>, IIIT Hyderabad</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Prof. Mayank Vatsa</strong>, IIT Jodhpur</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Ms. Naama Ben-Zvi</strong>, Israel National Cyber Directorate</span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mr. Ted Dunstone</strong>, BixeLab / Biometrics Institute</span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Mr. Jay Meier</strong>, FaceTec</span></div>
+                          <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Ms. Lenah Chacha</strong>, CyLab-Africa, CMU-Africa</span></div>
+                          <div class="panel-member"><span class="panel-member__num">07</span><span><strong>Ms. Nivene Albert</strong>, UNHCR</span></div>
                         </div>
                       </div>
                     </div>
@@ -734,15 +775,15 @@
                   <div class="panel-roster">
                     <div class="panel-moderator">
                       <span class="panel-moderator__label">Moderated by</span>
-                      <strong>Sharad Sharma</strong>, ISpirt
+                      <strong>Mr. Sharad Sharma</strong>, iSPIRT
                     </div>
                     <div>
                       <div class="panel-list-label">Panellists</div>
                       <div class="panel-grid">
-                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Siddharth</strong>, Digiyatra CTO, DigiYatra</span></div>
-                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Nandkumarum</strong>, NeGD CEO</span></div>
-                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Dilip Asbe</strong>, CEO NPCI</span></div>
-                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Saurabh Vijay</strong>, CEO AI Mission</span></div>
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Mr. Siddharth Sharma</strong>, CIIO, DigiYatra</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Mr. Nand Kumarum</strong>, CEO, NeGD</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Mr. Dilip Asbe</strong>, CEO, NPCI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mr. Saurabh Vijay</strong>, CEO, AI Mission</span></div>
                       </div>
                     </div>
                   </div>
@@ -804,7 +845,60 @@
             </div>
           </section>
 
-        </div><!-- /.prog-body -->
+          </div><!-- /.prog-body -->
+        </div><!-- /#day28Panel -->
+
+        <!-- ================================================================
+             DAY 27 PANEL — CLOSED-DOOR WORKING SESSION (RESTRICTED ACCESS)
+             ================================================================ -->
+        <div id="day27Panel" role="tabpanel" aria-labelledby="tabDay27" hidden>
+          <!-- Institutional Access Gate (Shown until verified with Delegate Access Code) -->
+          <div class="cd-gate-wrap" id="cdGateBox">
+            <div class="cd-gate-card">
+              <div class="cd-gate-crest" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1"/></svg>
+              </div>
+              <span class="cd-gate-eyebrow">Restricted Access · Invite-Only Programme</span>
+              <h2 class="cd-gate-title">Are you part of the 27th closed-door meeting?</h2>
+              <p class="cd-gate-desc">
+                The <strong>27 January 2027 Closed-Door Working Session</strong> at Taj Yelahanka, Bengaluru is restricted to invited working-group members, country representatives, technical partners, and Aadhaar VC ID'athon jury participants.
+              </p>
+
+              <form class="cd-gate-form" id="cdAccessForm" novalidate>
+                <div class="cd-field">
+                  <label for="cdEmail">Official Email Address <span class="cd-optional">(Optional — for session badge)</span></label>
+                  <input type="email" id="cdEmail" name="email" autocomplete="email" placeholder="delegate@organisation.org" />
+                </div>
+
+                <div class="cd-field">
+                  <label for="cdPasscode">Delegate Access Code *</label>
+                  <div class="cd-input-row">
+                    <input type="password" id="cdPasscode" name="passcode" autocomplete="off" spellcheck="false" placeholder="Enter access code from your invitation" required />
+                    <button type="button" class="cd-vis-btn" id="cdToggleVis" aria-label="Show access code">Show</button>
+                  </div>
+                </div>
+
+                <p class="cd-error" id="cdErrorMsg" role="alert" hidden></p>
+
+                <button type="submit" class="cd-submit-btn" id="cdSubmitBtn">Verify &amp; Unlock 27 Jan Agenda</button>
+              </form>
+
+              <div class="cd-gate-footer">
+                <p>
+                  Invited to the 27 January working session and haven't received your code?
+                  <a href="mailto:globalidtechsummit@uidai.net.in?subject=Delegate%20Access%20Code%20Request%20%E2%80%94%2027%20January%202027%20Closed-Door%20Meeting" class="cd-request-link">Request access from the Secretariat</a>
+                </p>
+                <p class="cd-security-note">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                  <span>Protected via 256-bit authenticated client-side encryption · Decrypted locally in your browser session only.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Decrypted 27 January Programme Mount (Empty in source; populated only after valid key derivation) -->
+          <div id="cdUnlockedContent" hidden></div>
+        </div><!-- /#day27Panel -->
 
         <!-- ================================================================
              EDITORIAL PROGRAMME DOCUMENT FOOTER (SCREEN & A4 PRINT)
@@ -944,5 +1038,6 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script src="js/closed-door-27.js"></script>
 </body>
 </html>
