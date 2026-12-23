@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agenda (Coming Soon) | Global ID-Tech Summit 2027 · UIDAI</title>
-  <meta name="description" content="The official programme and working-group schedule for Global ID-Tech Summit 2027 in Bengaluru is coming soon." />
+  <title>Official Summit Programme | Global ID-Tech Summit 2027 · UIDAI</title>
+  <meta name="description" content="Official programme for the Global ID-Tech Summit 2027, organised by UIDAI on 28 January 2027 at Taj Yelahanka, Bengaluru, India." />
 
   <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png" />
@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/agenda.css?v=2" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -72,7 +73,6 @@
         <a href="index.html#who-will-attend" class="nav-link" data-i18n="navAttend">Who will attend</a>
         <a href="agenda.html" class="nav-link is-active" aria-current="page">
           <span data-i18n="navAgenda">Agenda</span>
-          <span class="nav-badge">Soon</span>
         </a>
         <a href="speakers.html" class="nav-link">
           <span data-i18n="navSpeakers">Speakers</span>
@@ -91,148 +91,740 @@
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- ====================================================================
-         AGENDA COMING SOON HERO
-         ==================================================================== -->
-    <section class="cs-hero" aria-labelledby="agenda-heading">
-      <div class="hero__bg-pattern" aria-hidden="true">
-        <div class="hero__glow-1"></div>
-        <div class="hero__glow-2"></div>
-        <div class="hero__mandala"></div>
-        <div class="hero__vortex" id="heroVortex"></div>
-        <div class="hero__scrim"></div>
-      </div>
+  <main id="main-content" class="programme-stage">
+    <div class="container">
+      <article class="programme-sheet" aria-label="Global ID-Tech Summit 2027 Official Programme">
 
-      <div class="container cs-hero__inner">
-        <div class="status-pill">
-          <span class="status-pill__pulse" aria-hidden="true"></span>
-          <span>Programme &nbsp;·&nbsp; <span data-i18n="comingSoonBadge">Coming Soon</span></span>
-        </div>
+        <!-- ================================================================
+             INSTITUTIONAL PROGRAMME MASTHEAD
+             ================================================================ -->
+        <header class="prog-masthead">
+          <!-- Subtle Biometric Fingerprint & Digital Trust Network Graphic -->
+          <svg class="prog-masthead__graphic" viewBox="0 0 360 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Concentric biometric ridge arcs -->
+            <path d="M235 45 C175 45 128 92 128 152 C128 205 164 248 214 258" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M235 66 C187 66 149 104 149 152 C149 195 178 230 219 238" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M235 88 C200 88 171 116 171 152 C171 183 191 209 221 215" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M235 110 C212 110 193 129 193 152 C193 171 206 188 225 193" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M235 132 C224 132 215 141 215 152 C215 161 221 169 230 172" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M256 49 C308 59 344 103 344 152 C344 196 317 234 277 251" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="6 6"/>
+            <path d="M254 71 C295 81 323 114 323 152 C323 186 301 216 269 230" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M252 94 C281 102 301 125 301 152 C301 176 286 198 264 208" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <!-- Interconnected digital trust nodes -->
+            <line x1="60" y1="68" x2="128" y2="112" stroke="currentColor" stroke-width="1"/>
+            <line x1="60" y1="68" x2="110" y2="28" stroke="currentColor" stroke-width="1"/>
+            <line x1="110" y1="28" x2="188" y2="54" stroke="currentColor" stroke-width="1"/>
+            <line x1="42" y1="160" x2="128" y2="152" stroke="currentColor" stroke-width="1"/>
+            <line x1="60" y1="68" x2="42" y2="160" stroke="currentColor" stroke-width="1"/>
+            <line x1="42" y1="160" x2="98" y2="232" stroke="currentColor" stroke-width="1"/>
+            <line x1="98" y1="232" x2="176" y2="246" stroke="currentColor" stroke-width="1"/>
+            <circle cx="60" cy="68" r="3.5" fill="currentColor"/>
+            <circle cx="110" cy="28" r="3" fill="currentColor"/>
+            <circle cx="188" cy="54" r="3" fill="currentColor"/>
+            <circle cx="42" cy="160" r="3.5" fill="currentColor"/>
+            <circle cx="128" cy="152" r="3" fill="currentColor"/>
+            <circle cx="98" cy="232" r="3" fill="currentColor"/>
+            <circle cx="176" cy="246" r="3.5" fill="currentColor"/>
+            <circle cx="235" cy="152" r="4" fill="currentColor"/>
+          </svg>
 
-        <h1 class="cs-hero__title" id="agenda-heading" data-i18n="agendaCsTitle">Summit Agenda — Coming Soon</h1>
+          <!-- Institutional Logos Row (UIDAI + Global ID Tech Summit 2027) -->
+          <div class="prog-logos">
+            <div class="prog-logo-slot">
+              <img src="assets/uidai-logo.png" alt="Aadhaar — Unique Identification Authority of India (UIDAI)" class="prog-logo-uidai" />
+            </div>
+            <div class="prog-logo-slot">
+              <span class="prog-logo-gits-wrap">
+                <img src="GITS%20Logo%20PNG.png" alt="Global ID Tech Summit 2027" class="prog-logo-gits prog-logo-gits--light" />
+                <img src="GITS%20Logo%20PNG.png" alt="" aria-hidden="true" class="prog-logo-gits--dark prog-logo-gits--emblem" />
+                <img src="GITS%20Logo%20PNG.png" alt="" aria-hidden="true" class="prog-logo-gits--dark prog-logo-gits--text" />
+              </span>
+            </div>
+          </div>
 
-        <p class="cs-hero__desc">
-          The detailed schedule of plenary keynotes, working-group sessions, ministerial dialogues, and live Digital Public Infrastructure demonstrations for <strong>28 January 2027 at Taj Yelahanka, Bengaluru</strong> is currently being finalised by the Summit Secretariat.
-        </p>
-
-        <!-- Notify Me Form -->
-        <div class="notify-card">
-          <form class="notify-form" data-notify-form>
-            <label for="agendaNotifyEmail" class="sr-only">Email address for agenda release alerts</label>
-            <input type="email" id="agendaNotifyEmail" class="notify-input" placeholder="Enter your official email for the agenda release" required />
-            <button type="submit" class="btn btn--primary">Notify Me</button>
-          </form>
-          <p class="notify-hint">Receive a single notification when the official Global ID-Tech Summit 2027 schedule is published.</p>
-          <p class="notify-feedback" data-notify-feedback role="status" aria-live="polite"></p>
-        </div>
-
-        <div class="cs-countdown-bar">
-          <span>Opening in</span>
-          <strong id="cd-inline">44d : 22h : 36m : 05s</strong>
-          <span aria-hidden="true">·</span>
-          <span>28 January 2027, 10:00 IST · Taj Yelahanka, Bengaluru</span>
-        </div>
-      </div>
-    </section>
-
-    <div class="tricolor-rule" aria-hidden="true"></div>
-
-    <!-- ====================================================================
-         INDICATIVE PROGRAMME FORMAT PREVIEW
-         ==================================================================== -->
-    <section class="section">
-      <div class="container">
-        <div class="section__header section__header--center reveal">
-          <span class="eyebrow">Indicative Format</span>
-          <h2 class="section__title">What to Expect in the Summit Programme</h2>
-          <p class="section__subtitle">
-            While exact timings and session titles are being finalised, the summit is structured around four core programme formats aligned with our three working-group pillars.
+          <div class="prog-eyebrow">Official Summit Programme</div>
+          <h1 class="prog-title" data-i18n="agendaPageTitle">Global ID-Tech Summit 2027 — Agenda</h1>
+          <p class="prog-subtitle">
+            Shaping the Future of Trusted Digital Identity · Full-day conference schedule across the Plenary Hall and three parallel breakout tracks.
           </p>
+
+          <div class="prog-meta-grid">
+            <div class="prog-meta-item">
+              <span class="prog-meta-label">Date</span>
+              <span class="prog-meta-value">28 January 2027</span>
+            </div>
+            <div class="prog-meta-item">
+              <span class="prog-meta-label">Venue</span>
+              <span class="prog-meta-value">Taj Yelahanka, Bengaluru</span>
+            </div>
+            <div class="prog-meta-item">
+              <span class="prog-meta-label">Schedule</span>
+              <span class="prog-meta-value">09:30 – 18:30+ IST</span>
+            </div>
+            <div class="prog-meta-item">
+              <span class="prog-meta-label">Format</span>
+              <span class="prog-meta-value">Plenary Hall &amp; 3 Parallel Breakouts</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- ================================================================
+             INTERACTIVE TRACK FILTER & A4 PRINT UTILITY BAR (WEB ONLY)
+             ================================================================ -->
+        <div class="agenda-toolbar no-print" role="region" aria-label="Programme View Controls">
+          <div class="agenda-filters" role="group" aria-label="Filter agenda by programme track">
+            <button type="button" class="agenda-filter-btn is-active" data-agenda-filter="all" aria-pressed="true">Full Programme</button>
+            <button type="button" class="agenda-filter-btn" data-agenda-filter="plenary" aria-pressed="false">Plenary Hall</button>
+            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-a" aria-pressed="false">Breakout A · Interoperability</button>
+            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-b" aria-pressed="false">Breakout B · AI &amp; Cybersecurity</button>
+            <button type="button" class="agenda-filter-btn" data-agenda-filter="breakout-c" aria-pressed="false">Breakout C · Biometrics</button>
+          </div>
+
+          <button type="button" class="agenda-print-btn" id="printAgendaBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>Print / Save A4 Programme</span>
+          </button>
         </div>
 
-        <div class="preview-grid reveal">
-          <article class="preview-card">
-            <div class="preview-card__header">
-              <div class="icon-badge" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        <!-- ================================================================
+             PROGRAMME TIMELINE BODY
+             ================================================================ -->
+        <div class="prog-body">
+
+          <!-- ==============================================================
+               1. PLENARY HALL MORNING PROGRAMME (09:30 – 13:50)
+               ============================================================== -->
+          <section class="prog-section" data-prog-group="plenary" aria-labelledby="morning-plenary-heading">
+            <div class="prog-section-head">
+              <div class="prog-section-head__left">
+                <span class="prog-section-kicker">Session Block 01</span>
+                <h2 class="prog-section-title" id="morning-plenary-heading">Plenary Hall Morning Programme</h2>
               </div>
-              <span class="preview-card__pill">Schedule TBA</span>
+              <span class="prog-section-time">09:30 – 13:50 IST</span>
             </div>
-            <h3>Inaugural &amp; Plenary Keynotes</h3>
-            <p>
-              High-level ministerial addresses and global leadership perspectives on population-scale digital identity, trust infrastructure, and international cooperation for the AI era.
-            </p>
-          </article>
 
-          <article class="preview-card">
-            <div class="preview-card__header">
-              <div class="icon-badge icon-badge--indigo" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="timeline">
+              <!-- 09:30 – 10:00 -->
+              <div class="session">
+                <div class="session__rail">
+                  <span class="session__time">09:30 – 10:00</span>
+                  <span class="session__duration">30 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Inaugural</span>
+                  </div>
+                  <h3 class="session__title">Inaugural Session</h3>
+                  <p class="session__desc">Event Launch &amp; Welcome Address</p>
+                </div>
               </div>
-              <span class="preview-card__pill">3 Parallel Tracks</span>
-            </div>
-            <h3>Focused Working-Group Dialogues</h3>
-            <p>
-              Deep-dive technical and policy sessions across <strong>WG1: Biometrics</strong>, <strong>WG2: AI &amp; Cybersecurity</strong>, and <strong>WG3: Global Interoperability</strong> led by global practitioners.
-            </p>
-          </article>
 
-          <article class="preview-card">
-            <div class="preview-card__header">
-              <div class="icon-badge icon-badge--emerald" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+              <!-- 10:00 – 10:15 -->
+              <div class="session session--keynote">
+                <div class="session__rail">
+                  <span class="session__time">10:00 – 10:15</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Vision Address</span>
+                  </div>
+                  <h3 class="session__title">GITS Vision</h3>
+                  <p class="session__speaker"><strong>Shri Saurabh Vijay</strong>, CEO, UIDAI</p>
+                </div>
               </div>
-              <span class="preview-card__pill">Schedule TBA</span>
-            </div>
-            <h3>Live Technology &amp; DPI Showcases</h3>
-            <p>
-              Hands-on demonstrations of emerging biometric liveness detection, verifiable credentials, digital wallets, privacy-preserving verification, and secure AI-agent authorisation.
-            </p>
-          </article>
 
-          <article class="preview-card">
-            <div class="preview-card__header">
-              <div class="icon-badge" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              <!-- 10:15 – 10:30 -->
+              <div class="session session--keynote">
+                <div class="session__rail">
+                  <span class="session__time">10:15 – 10:30</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Keynote</span>
+                  </div>
+                  <h3 class="session__title">Keynote: The Future of Digital Trust</h3>
+                  <p class="session__speaker"><strong>Daniel Goldscheider</strong>, CEO – Global Digital Collaboration</p>
+                </div>
               </div>
-              <span class="preview-card__pill">Closing Session</span>
-            </div>
-            <h3>Joint Outcomes &amp; International Roadmap</h3>
-            <p>
-              Synthesis of working-group recommendations and pathways for ongoing cross-border standards collaboration among national ID authorities and global partners.
-            </p>
-          </article>
-        </div>
 
-        <div class="explore-strip reveal" style="margin-top: 48px;">
-          <a href="speakers.html" class="explore-card">
-            <div>
-              <span class="explore-card__badge">● Coming Soon · Lineup</span>
-              <h3>Explore Speakers Page</h3>
-              <p>See the leadership cohorts taking the stage and subscribe for speaker announcements.</p>
-            </div>
-            <span class="explore-card__arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
+              <!-- 10:30 – 10:45 -->
+              <div class="session session--keynote">
+                <div class="session__rail">
+                  <span class="session__time">10:30 – 10:45</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Keynote</span>
+                  </div>
+                  <h3 class="session__title">Keynote: From Digital Identity to Digital Agency</h3>
+                  <p class="session__speaker"><strong>Dr. Pramod Varma</strong>, CEO – Network for Humanities</p>
+                </div>
+              </div>
 
-          <a href="index.html#focus-areas" class="explore-card">
-            <div>
-              <span class="explore-card__badge">● Working Groups</span>
-              <h3>Review the Three Pillars</h3>
-              <p>Read the detailed discussion areas for Biometrics, AI &amp; Cybersecurity, and Global Interoperability.</p>
+              <!-- 10:45 – 11:30 Panel -->
+              <div class="session session--panel">
+                <div class="session__rail">
+                  <span class="session__time">10:45 – 11:30</span>
+                  <span class="session__duration">45 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Panel Discussion</span>
+                  </div>
+                  <h3 class="session__title">Panel: Digital Identity, Then and Now: Exploring the Evolution of Technology, Policy and Trust</h3>
+                  <div class="panel-roster">
+                    <div class="panel-moderator">
+                      <span class="panel-moderator__label">Moderator</span>
+                      <strong>Sanjay Jain</strong>
+                    </div>
+                    <div>
+                      <div class="panel-list-label">Panellists</div>
+                      <div class="panel-grid">
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Abhishek</strong>, DDG UIDAI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Anand Acharya</strong>, CTO, Bhutan NDI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Florent Tournois</strong>, Director, French Identity <span class="tbc-pill">TBC</span></span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Mensuseno</strong>, IKD Indonesia <span class="tbc-pill">TBC</span></span></div>
+                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Ajay Gupta</strong>, Digital Transformation Officer, California DMV</span></div>
+                        <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Yodahe</strong>, FAYDA <span class="tbc-pill">TBC</span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 11:30 – 11:40 Launches -->
+              <div class="session">
+                <div class="session__rail">
+                  <span class="session__time">11:30 – 11:40</span>
+                  <span class="session__duration">10 mins (5 mins each)</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Launches</span>
+                  </div>
+                  <h3 class="session__title">Launches: Market PoV insights on the ID-Tech sector in India / White paper on the ID-Tech Ecosystem</h3>
+                  <p class="session__speaker"><strong>DDG UIDAI</strong>, <strong>MSC</strong>, <strong>Nasscom</strong></p>
+                </div>
+              </div>
+
+              <!-- 11:40 – 11:55 -->
+              <div class="session session--keynote">
+                <div class="session__rail">
+                  <span class="session__time">11:40 – 11:55</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Featured Address</span>
+                  </div>
+                  <h3 class="session__title">Biometrics at Population Scale: Designing Inclusive, Privacy-First Identity for the Next Billion</h3>
+                  <p class="session__speaker"><strong>Prof. Anil Kumar Jain</strong>, Michigan State University</p>
+                </div>
+              </div>
+
+              <!-- 11:55 – 12:10 -->
+              <div class="session session--keynote">
+                <div class="session__rail">
+                  <span class="session__time">11:55 – 12:10</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Featured Address</span>
+                  </div>
+                  <h3 class="session__title">Securing Digital Identity in the Age of Artificial Intelligence</h3>
+                  <p class="session__speaker"><strong>Vivek Raghavan</strong>, Sarvam AI</p>
+                </div>
+              </div>
+
+              <!-- 12:10 – 13:00 Panel -->
+              <div class="session session--panel">
+                <div class="session__rail">
+                  <span class="session__time">12:10 – 13:00</span>
+                  <span class="session__duration">50 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Panel Discussion</span>
+                  </div>
+                  <h3 class="session__title">Panel: The Verifiable Credentials Economy: Building the Market for the Next Five Years</h3>
+                  <div class="panel-roster">
+                    <div class="panel-moderator">
+                      <span class="panel-moderator__label">Moderator</span>
+                      <strong>Vivek Verma</strong>, DDG
+                    </div>
+                    <div>
+                      <div class="panel-list-label">Panellists</div>
+                      <div class="panel-grid">
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Alexander</strong>, CEO, GLEIF</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Vedran Lilac</strong>, Partner, CHYP</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Tamara Srzentic</strong>, Former Minister Montenegro</span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Gail Godges</strong>, Executive Director OIDF</span></div>
+                        <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Daniel Goldschider</strong>, CEO, GDC</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 13:00 – 13:50 Lunch -->
+              <div class="session session--break">
+                <div class="session__rail">
+                  <span class="session__time">13:00 – 13:50</span>
+                  <span class="session__duration">50 mins</span>
+                </div>
+                <div class="session__main">
+                  <h3 class="session__title">Lunch</h3>
+                </div>
+              </div>
             </div>
-            <span class="explore-card__arrow" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </span>
-          </a>
-        </div>
-      </div>
-    </section>
+          </section>
+
+          <!-- ==============================================================
+               2. PARALLEL BREAKOUTS (13:50 – 16:20 · 150 MINUTES)
+               ============================================================== -->
+          <section class="prog-section prog-section--breakouts" data-prog-group="breakouts" aria-labelledby="parallel-breakouts-heading">
+            <div class="prog-section-head">
+              <div class="prog-section-head__left">
+                <span class="prog-section-kicker">Session Block 02</span>
+                <h2 class="prog-section-title" id="parallel-breakouts-heading">Parallel Breakouts</h2>
+              </div>
+              <span class="prog-section-time">13:50 – 16:20 IST · 150 mins (Plenary + 2 Rooms)</span>
+            </div>
+
+            <div class="breakout-intro">
+              <span><strong>Concurrent Track Sessions:</strong> Three focused working-group breakouts running concurrently across the Plenary Hall and two breakout rooms (13:50 – 16:20 · 150 minutes).</span>
+            </div>
+
+            <!-- BREAKOUT A -->
+            <div class="track-block" data-track-id="breakout-a">
+              <div class="track-header">
+                <div class="track-header__title-group">
+                  <span class="track-code">Breakout A</span>
+                  <h3 class="track-name">Global Trust &amp; Credentials Interoperability</h3>
+                </div>
+                <span class="track-meta">13:50 – 16:20 · 150 mins</span>
+              </div>
+
+              <div class="track-sessions">
+                <!-- Keynote 1 -->
+                <div class="session session--keynote">
+                  <div class="session__rail">
+                    <span class="session__duration">15 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Keynote 1</span>
+                    </div>
+                    <h4 class="session__title">Why Global Interoperability Matters</h4>
+                    <p class="session__speaker"><strong>DDG UIDAI</strong></p>
+                  </div>
+                </div>
+
+                <!-- Panel 1 -->
+                <div class="session session--panel">
+                  <div class="session__rail">
+                    <span class="session__duration">30 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Panel Discussion</span>
+                    </div>
+                    <h4 class="session__title">Challenges and the Road Ahead for Global Interoperability</h4>
+                    <div class="panel-roster">
+                      <div class="panel-moderator">
+                        <span class="panel-moderator__label">Moderator</span>
+                        <strong>Shweta Kulluri</strong>, GF
+                      </div>
+                      <div>
+                        <div class="panel-list-label">Panellists</div>
+                        <div class="panel-grid">
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Damola Owalade</strong> – Finmark Trust</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Herman Van der Kooij</strong> – FIDES Labs</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Ramesh</strong> – MOSIP</span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Kunj Bihari Daga</strong> – MSC</span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Felipe Gonzalez</strong> – OECD</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Country Presentations -->
+                <div class="session">
+                  <div class="session__rail">
+                    <span class="session__duration">60 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Country Presentations</span>
+                    </div>
+                    <h4 class="session__title">National &amp; Global Interoperability Roadmap</h4>
+                    <div class="country-chips" aria-label="Participating Countries">
+                      <span class="country-chip">France</span>
+                      <span class="country-chip">Indonesia</span>
+                      <span class="country-chip">Papua New Guinea</span>
+                      <span class="country-chip">Bhutan</span>
+                      <span class="country-chip">Nepal</span>
+                      <span class="country-chip">Sri Lanka</span>
+                      <span class="country-chip">Ethiopia</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Panel 2 -->
+                <div class="session session--panel">
+                  <div class="session__rail">
+                    <span class="session__duration">45 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Panel Discussion</span>
+                    </div>
+                    <h4 class="session__title">Global Wallet Ecosystem Outlook</h4>
+                    <div class="panel-roster">
+                      <div class="panel-moderator">
+                        <span class="panel-moderator__label">Moderator</span>
+                        <strong>Lucy Yang</strong>
+                      </div>
+                      <div>
+                        <div class="panel-list-label">Panellists</div>
+                        <div class="panel-grid">
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Ashish Mittal</strong>, Google</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Najeeb</strong>, Apple</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Prasanna</strong>, Samsung</span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Nand Kumarum</strong>, DigiLocker</span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Florent Tournois</strong>, French Identity Wallet</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BREAKOUT B -->
+            <div class="track-block" data-track-id="breakout-b">
+              <div class="track-header track-header--slate">
+                <div class="track-header__title-group">
+                  <span class="track-code">Breakout B</span>
+                  <h3 class="track-name">AI &amp; Cybersecurity</h3>
+                </div>
+                <span class="track-meta">13:50 – 16:20 · 150 mins</span>
+              </div>
+
+              <div class="track-sessions">
+                <!-- Keynote -->
+                <div class="session session--keynote">
+                  <div class="session__rail">
+                    <span class="session__duration">40 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Keynote</span>
+                    </div>
+                    <h4 class="session__title">Zero Knowledge Proof</h4>
+                    <p class="session__speaker"><strong>Abhi Selat</strong>, Google</p>
+                  </div>
+                </div>
+
+                <!-- Panel -->
+                <div class="session session--panel">
+                  <div class="session__rail">
+                    <span class="session__duration">60 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Panel Discussion</span>
+                    </div>
+                    <h4 class="session__title">AI Originated Security Implications on Identity</h4>
+                    <div class="panel-roster">
+                      <div class="panel-moderator">
+                        <span class="panel-moderator__label">Moderator</span>
+                        <strong>Barada Prasad Sabut</strong>, UIDAI
+                      </div>
+                      <div>
+                        <div class="panel-list-label">Panellists</div>
+                        <div class="panel-grid">
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Gail Hodges</strong>, OIDF</span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>SasiKumar Ganesan</strong>, Harkx</span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Carston Maple</strong>, Alan Turing Institute <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Lee Campell</strong>, Google <span class="tbc-pill">TBC</span></span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Pam Dixon</strong>, World Privacy Forum <span class="tbc-pill">TBC</span></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Industry Demonstrations (Grouped) -->
+                <div class="session session--demo">
+                  <div class="session__rail">
+                    <span class="session__duration">50 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Industry Demonstrations</span>
+                    </div>
+                    <h4 class="session__title">Demonstrations on How AI Can Secure Digital Identity</h4>
+                    <div class="demo-orgs" aria-label="Participating Organisations">
+                      <span class="demo-org-chip">Presera</span>
+                      <span class="demo-org-chip">Harkx</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- BREAKOUT C -->
+            <div class="track-block" data-track-id="breakout-c">
+              <div class="track-header track-header--teal">
+                <div class="track-header__title-group">
+                  <span class="track-code">Breakout C</span>
+                  <h3 class="track-name">Biometrics</h3>
+                </div>
+                <span class="track-meta">13:50 – 16:20 · 150 mins</span>
+              </div>
+
+              <div class="track-sessions">
+                <!-- Welcome -->
+                <div class="session">
+                  <div class="session__rail">
+                    <span class="session__duration">5 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Welcome</span>
+                    </div>
+                    <h4 class="session__title">From Aadhaar's First Design Choices to Today's Research Challenges</h4>
+                    <p class="session__speaker"><strong>Prof. Anoop M. Namboodiri</strong>, IIIT-H</p>
+                  </div>
+                </div>
+
+                <!-- Keynote -->
+                <div class="session session--keynote">
+                  <div class="session__rail">
+                    <span class="session__duration">20 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Keynote</span>
+                    </div>
+                    <h4 class="session__title">Can We Still Trust a Face? Deepfakes, Injection &amp; Morphing Attacks</h4>
+                    <p class="session__speaker"><strong>Prof. Sébastien Marcel</strong>, Idiap Research Institute</p>
+                  </div>
+                </div>
+
+                <!-- Lightning Demos (Grouped Industry Demonstrations) -->
+                <div class="session session--demo">
+                  <div class="session__rail">
+                    <span class="session__duration">30 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Industry Demonstrations · Lightning Demos</span>
+                    </div>
+                    <h4 class="session__title">Emerging Biometric Innovations</h4>
+                    <div class="demo-orgs" aria-label="Participating Organisations">
+                      <span class="demo-org-chip">IDEMIA</span>
+                      <span class="demo-org-chip">Neurotechnology (with TCS)</span>
+                      <span class="demo-org-chip">Tech5</span>
+                      <span class="demo-org-chip">Turant</span>
+                      <span class="demo-org-chip">OORU</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Masterclass (Distinct Treatment) -->
+                <div class="session session--masterclass">
+                  <div class="session__rail">
+                    <span class="session__duration">45 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Masterclass</span>
+                    </div>
+                    <h4 class="session__title">Engineering Biometric Systems for the Real World – Ageing, Soft Biometrics, Privacy &amp; Design</h4>
+                    <p class="session__speaker"><strong>Prof. Arun Ross</strong>, Michigan State University</p>
+                  </div>
+                </div>
+
+                <!-- Global Panel -->
+                <div class="session session--panel">
+                  <div class="session__rail">
+                    <span class="session__duration">45 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Global Panel</span>
+                    </div>
+                    <h4 class="session__title">Trust at a Billion – Fairness, Certification, Oversight &amp; Inclusion</h4>
+                    <div class="panel-roster">
+                      <div>
+                        <div class="panel-list-label">Participating Speakers</div>
+                        <div class="panel-grid">
+                          <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Prof. Anoop Namboodiri</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Prof. Mayank Vatsa</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Naama Ben-Zvi</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Ted Dunstone</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">05</span><span><strong>Jay Meier</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">06</span><span><strong>Lenah Chacha</strong></span></div>
+                          <div class="panel-member"><span class="panel-member__num">07</span><span><strong>Nivene Albert</strong></span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Closing Remarks -->
+                <div class="session session--closing">
+                  <div class="session__rail">
+                    <span class="session__duration">5 mins</span>
+                  </div>
+                  <div class="session__main">
+                    <div class="session__top">
+                      <span class="session__tag">Closing Remarks</span>
+                    </div>
+                    <h4 class="session__title">Five Open Problems for the Next Billion – Future of Biometrics Research</h4>
+                    <p class="session__speaker"><strong>Prof. Anil K. Jain</strong>, Michigan State University</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==============================================================
+               3. PLENARY HALL CLOSING PROGRAMME (16:20 – 18:30+)
+               ============================================================== -->
+          <section class="prog-section prog-section--closing" data-prog-group="plenary" aria-labelledby="closing-plenary-heading">
+            <div class="prog-section-head">
+              <div class="prog-section-head__left">
+                <span class="prog-section-kicker">Session Block 03</span>
+                <h2 class="prog-section-title" id="closing-plenary-heading">Plenary Hall Closing Programme</h2>
+              </div>
+              <span class="prog-section-time">16:20 – 18:30+ IST</span>
+            </div>
+
+            <div class="timeline">
+              <!-- 16:20 – 16:35 Transition Break -->
+              <div class="session session--break">
+                <div class="session__rail">
+                  <span class="session__time">16:20 – 16:35</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <h3 class="session__title">Break to regroup in plenary</h3>
+                </div>
+              </div>
+
+              <!-- 16:35 – 17:10 Panel -->
+              <div class="session session--panel">
+                <div class="session__rail">
+                  <span class="session__time">16:35 – 17:10</span>
+                  <span class="session__duration">35 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Closing Plenary Panel</span>
+                  </div>
+                  <h3 class="session__title">Identity at Core: Building the Trusted Digital State</h3>
+                  <div class="panel-roster">
+                    <div class="panel-moderator">
+                      <span class="panel-moderator__label">Moderated by</span>
+                      <strong>Sharad Sharma</strong>, ISpirt
+                    </div>
+                    <div>
+                      <div class="panel-list-label">Panellists</div>
+                      <div class="panel-grid">
+                        <div class="panel-member"><span class="panel-member__num">01</span><span><strong>Siddharth</strong>, Digiyatra CTO, DigiYatra</span></div>
+                        <div class="panel-member"><span class="panel-member__num">02</span><span><strong>Nandkumarum</strong>, NeGD CEO</span></div>
+                        <div class="panel-member"><span class="panel-member__num">03</span><span><strong>Dilip Asbe</strong>, CEO NPCI</span></div>
+                        <div class="panel-member"><span class="panel-member__num">04</span><span><strong>Saurabh Vijay</strong>, CEO AI Mission</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 17:10 – 17:40 Closing Conversation -->
+              <div class="session session--closing">
+                <div class="session__rail">
+                  <span class="session__time">17:10 – 17:40</span>
+                  <span class="session__duration">30 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Closing Conversation</span>
+                  </div>
+                  <h3 class="session__title">Closing Conversation: Identity as a Product</h3>
+                  <p class="session__speaker"><span class="tbc-pill" style="margin-left:0;">TBC</span></p>
+                </div>
+              </div>
+
+              <!-- 17:40 – 18:15 Awards -->
+              <div class="session">
+                <div class="session__rail">
+                  <span class="session__time">17:40 – 18:15</span>
+                  <span class="session__duration">35 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Awards</span>
+                  </div>
+                  <h3 class="session__title">ID-Tech Innovation Awards and VC ID’athon Winners Award</h3>
+                </div>
+              </div>
+
+              <!-- 18:15 – 18:30 Valedictory Address -->
+              <div class="session session--closing">
+                <div class="session__rail">
+                  <span class="session__time">18:15 – 18:30</span>
+                  <span class="session__duration">15 mins</span>
+                </div>
+                <div class="session__main">
+                  <div class="session__top">
+                    <span class="session__tag">Closing Remarks</span>
+                  </div>
+                  <h3 class="session__title">Valedictory Address</h3>
+                </div>
+              </div>
+
+              <!-- 18:30 onwards Networking Reception -->
+              <div class="session session--break">
+                <div class="session__rail">
+                  <span class="session__time">18:30 onwards</span>
+                </div>
+                <div class="session__main">
+                  <h3 class="session__title">Networking Reception</h3>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div><!-- /.prog-body -->
+
+        <!-- ================================================================
+             EDITORIAL PROGRAMME DOCUMENT FOOTER (SCREEN & A4 PRINT)
+             ================================================================ -->
+        <footer class="prog-doc-footer" aria-label="Programme Document Footer">
+          <div class="prog-doc-footer__brand">
+            <span class="prog-doc-footer__title">Global ID Tech Summit 2027</span>
+            <span class="prog-doc-footer__org">Organised by the Unique Identification Authority of India (UIDAI)</span>
+          </div>
+          <div class="prog-doc-footer__meta">
+            <span class="prog-doc-footer__date">Bengaluru, India &nbsp;|&nbsp; 28 January 2027</span>
+            <span class="prog-doc-footer__venue">Venue: Taj Yelahanka, Bengaluru</span>
+          </div>
+        </footer>
+
+      </article>
+    </div>
   </main>
 
-  <!-- Footer -->
+  <!-- Site Footer (Web Only — hidden in A4 print) -->
   <footer id="contact" class="site-footer">
     <div class="tricolor-rule" aria-hidden="true"></div>
     <div class="container">

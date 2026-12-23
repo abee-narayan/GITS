@@ -1,0 +1,1285 @@
+/* ==========================================================================
+   Global ID-Tech Summit 2027 — Institutional Editorial Programme Stylesheet
+   Inspired by DPI Summit & MOSIP Connect | Print-Ready A4 Portrait Layout
+   Palette: Deep Navy (#0B1F3A), Teal Green (#0E747A), Crisp White, Subtle Grey
+   ========================================================================== */
+
+:root {
+  --prog-navy: #0b1f3a;
+  --prog-navy-mid: #163357;
+  --prog-navy-soft: #f5f8fb;
+  --prog-teal: #0e747a;
+  --prog-teal-dark: #0a585d;
+  --prog-teal-tint: #eef7f7;
+  --prog-teal-border: #c5e1e3;
+
+  --prog-canvas: #f2f5f8;
+  --prog-sheet: #ffffff;
+  --prog-surface-muted: #f8fafc;
+  --prog-border: #dce4ec;
+  --prog-border-strong: #c2d0de;
+
+  --prog-ink: #0f1f33;
+  --prog-ink-secondary: #3f5166;
+  --prog-ink-muted: #64748b;
+}
+
+[data-theme="dark"] {
+  --prog-canvas: #06101f;
+  --prog-sheet: #0c192d;
+  --prog-navy-soft: rgba(255, 255, 255, 0.035);
+  --prog-teal-tint: rgba(14, 116, 122, 0.14);
+  --prog-teal-border: rgba(45, 212, 191, 0.25);
+  --prog-surface-muted: rgba(255, 255, 255, 0.025);
+  --prog-border: rgba(148, 163, 184, 0.16);
+  --prog-border-strong: rgba(148, 163, 184, 0.28);
+  --prog-ink: #f1f5f9;
+  --prog-ink-secondary: #cbd5e1;
+  --prog-ink-muted: #94a3b8;
+}
+
+[data-contrast="high"] {
+  --prog-canvas: #000000;
+  --prog-sheet: #000000;
+  --prog-navy: #ffe600;
+  --prog-teal: #00f5d4;
+  --prog-teal-dark: #00f5d4;
+  --prog-navy-soft: #0a0a0a;
+  --prog-teal-tint: #0a0a0a;
+  --prog-teal-border: #00f5d4;
+  --prog-surface-muted: #0a0a0a;
+  --prog-border: #ffffff;
+  --prog-border-strong: #ffe600;
+  --prog-ink: #ffffff;
+  --prog-ink-secondary: #f5f5f5;
+  --prog-ink-muted: #e5e5e5;
+}
+
+/* ==========================================================================
+   Page Canvas & Editorial A4-Proportioned Programme Container
+   ========================================================================== */
+.programme-stage {
+  background-color: var(--prog-canvas);
+  padding: 40px 0 84px;
+  min-height: 75vh;
+}
+
+.programme-sheet {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  background: var(--prog-sheet);
+  border: 1px solid var(--prog-border);
+  border-radius: 6px;
+  box-shadow: 0 18px 48px rgba(11, 31, 58, 0.08), 0 2px 6px rgba(11, 31, 58, 0.04);
+  overflow: hidden;
+}
+
+/* Subtle institutional top accent bar (Deep Navy + Teal Green) */
+.programme-sheet::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, var(--prog-navy) 0%, var(--prog-navy) 68%, var(--prog-teal) 68%, var(--prog-teal) 100%);
+}
+
+/* ==========================================================================
+   Programme Masthead (Dual Logos + Institutional Title + Subtle Biometric SVG)
+   ========================================================================== */
+.prog-masthead {
+  position: relative;
+  padding: 36px 48px 32px;
+  border-bottom: 1px solid var(--prog-border);
+  overflow: hidden;
+}
+
+.prog-masthead__graphic {
+  position: absolute;
+  top: -12px;
+  right: -18px;
+  width: 340px;
+  height: 280px;
+  pointer-events: none;
+  opacity: 0.065;
+  color: var(--prog-teal);
+  z-index: 0;
+}
+
+[data-theme="dark"] .prog-masthead__graphic {
+  opacity: 0.1;
+  color: #5eead4;
+}
+
+.prog-masthead > *:not(.prog-masthead__graphic) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo Bar: UIDAI & Global ID Tech Summit 2027 */
+.prog-logos {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--prog-border);
+  flex-wrap: wrap;
+}
+
+.prog-logo-slot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.prog-logo-uidai {
+  height: 46px;
+  width: auto;
+  object-fit: contain;
+}
+
+.prog-logo-gits-wrap {
+  position: relative;
+  display: inline-block;
+  height: 54px;
+  line-height: 0;
+}
+
+.prog-logo-gits {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.prog-logo-gits--dark {
+  display: none;
+}
+
+/* Dark theme adjustments for transparent PNG logos inside the editorial sheet */
+[data-theme="dark"] .prog-logo-uidai,
+[data-contrast="high"] .prog-logo-uidai {
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 6px;
+  height: 48px;
+}
+
+[data-theme="dark"] .prog-logo-gits--light,
+[data-contrast="high"] .prog-logo-gits--light {
+  display: none;
+}
+
+[data-theme="dark"] .prog-logo-gits--dark,
+[data-contrast="high"] .prog-logo-gits--dark {
+  display: block;
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+[data-theme="dark"] .prog-logo-gits--emblem,
+[data-contrast="high"] .prog-logo-gits--emblem {
+  clip-path: inset(0 62.5% 0 0);
+}
+
+[data-theme="dark"] .prog-logo-gits--text,
+[data-contrast="high"] .prog-logo-gits--text {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 37.5%);
+  filter: brightness(0) invert(1);
+}
+
+/* Masthead Title & Event Metadata */
+.prog-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--prog-teal);
+  margin-bottom: 10px;
+}
+
+.prog-eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 2px;
+  background: var(--prog-teal);
+}
+
+.prog-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.1vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: var(--prog-ink);
+  margin-bottom: 8px;
+}
+
+.prog-subtitle {
+  font-size: 0.98rem;
+  color: var(--prog-ink-secondary);
+  max-width: 660px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.prog-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--prog-border);
+}
+
+.prog-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prog-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--prog-ink-muted);
+}
+
+.prog-meta-value {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--prog-ink);
+  line-height: 1.35;
+}
+
+/* ==========================================================================
+   Interactive Filter & Print Utility Bar (Screen Only)
+   ========================================================================== */
+.agenda-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 48px;
+  background: var(--prog-surface-muted);
+  border-bottom: 1px solid var(--prog-border);
+}
+
+.agenda-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.agenda-filter-btn {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--prog-ink-secondary);
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--prog-border);
+  background: var(--prog-sheet);
+  transition: all 0.2s ease;
+}
+
+.agenda-filter-btn:hover {
+  border-color: var(--prog-teal);
+  color: var(--prog-teal);
+}
+
+.agenda-filter-btn.is-active {
+  background: var(--prog-navy);
+  border-color: var(--prog-navy);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .agenda-filter-btn.is-active {
+  background: var(--prog-teal);
+  border-color: var(--prog-teal);
+  color: #ffffff;
+}
+
+.agenda-print-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 4px;
+  background: var(--prog-teal);
+  color: #ffffff;
+  border: 1px solid var(--prog-teal);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+  white-space: nowrap;
+}
+
+.agenda-print-btn:hover {
+  background: var(--prog-teal-dark);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Programme Body & Section Headers
+   ========================================================================== */
+.prog-body {
+  padding: 36px 48px 44px;
+}
+
+.prog-section {
+  margin-bottom: 42px;
+}
+
+.prog-section:last-child {
+  margin-bottom: 0;
+}
+
+.prog-section.is-hidden {
+  display: none;
+}
+
+.prog-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--prog-navy);
+}
+
+[data-theme="dark"] .prog-section-head {
+  border-bottom-color: var(--prog-teal);
+}
+
+.prog-section-head__left {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.prog-section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--prog-teal);
+}
+
+.prog-section-title {
+  font-family: var(--font-display);
+  font-size: 1.24rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+  color: var(--prog-ink);
+}
+
+.prog-section-time {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--prog-ink-muted);
+}
+
+/* ==========================================================================
+   Structured Editorial Timeline Rows
+   ========================================================================== */
+.timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.session {
+  display: grid;
+  grid-template-columns: 144px minmax(0, 1fr);
+  gap: 22px;
+  padding: 16px 20px;
+  border: 1px solid var(--prog-border);
+  border-left: 3px solid var(--prog-border-strong);
+  border-radius: 4px;
+  background: var(--prog-sheet);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.session:hover {
+  box-shadow: 0 4px 16px rgba(11, 31, 58, 0.05);
+}
+
+/* Left Time & Duration Rail */
+.session__rail {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding-top: 2px;
+  border-right: 1px solid var(--prog-border);
+  padding-right: 16px;
+}
+
+.session__time {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--prog-ink);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.session__duration {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--prog-ink-muted);
+  background: var(--prog-surface-muted);
+  border: 1px solid var(--prog-border);
+  padding: 2px 7px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+/* Right Session Content Column */
+.session__main {
+  min-width: 0;
+}
+
+.session__top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.session__tag {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 3px;
+  background: var(--prog-surface-muted);
+  color: var(--prog-ink-secondary);
+  border: 1px solid var(--prog-border);
+}
+
+.session__title {
+  font-family: var(--font-display);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--prog-ink);
+  line-height: 1.35;
+  margin-bottom: 6px;
+}
+
+.session__title:last-child {
+  margin-bottom: 0;
+}
+
+.session__desc {
+  font-size: 0.88rem;
+  color: var(--prog-ink-secondary);
+  line-height: 1.55;
+  margin-bottom: 8px;
+}
+
+.session__speaker {
+  font-size: 0.88rem;
+  color: var(--prog-ink-secondary);
+  line-height: 1.5;
+}
+
+.session__speaker strong {
+  color: var(--prog-ink);
+  font-weight: 600;
+}
+
+.tbc-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--prog-ink-muted);
+  border: 1px solid var(--prog-border-strong);
+  padding: 0 5px;
+  border-radius: 3px;
+  vertical-align: middle;
+  margin-left: 3px;
+}
+
+/* ==========================================================================
+   Visual Hierarchy Treatments (Keynote, Panel, Masterclass, Demos, Closing)
+   ========================================================================== */
+
+/* 1. KEYNOTE — Visually Prominent (Deep Navy Left Accent + Soft Slate Tint) */
+.session--keynote {
+  background: var(--prog-navy-soft);
+  border-color: var(--prog-border-strong);
+  border-left: 4px solid var(--prog-navy);
+  padding: 18px 22px;
+}
+
+.session--keynote .session__tag {
+  background: var(--prog-navy);
+  color: #ffffff;
+  border-color: var(--prog-navy);
+}
+
+[data-theme="dark"] .session--keynote {
+  border-left-color: #38bdf8;
+}
+
+[data-theme="dark"] .session--keynote .session__tag {
+  background: #1e3a5f;
+  border-color: #38bdf8;
+  color: #e0f2fe;
+}
+
+.session--keynote .session__title {
+  font-size: 1.09rem;
+  font-weight: 800;
+}
+
+/* 2. PANEL DISCUSSION — Highlighted Major Session (Teal Green Accent + Roster) */
+.session--panel {
+  border-color: var(--prog-teal-border);
+  border-left: 4px solid var(--prog-teal);
+  padding: 18px 22px;
+}
+
+.session--panel .session__tag {
+  background: var(--prog-teal);
+  color: #ffffff;
+  border-color: var(--prog-teal);
+}
+
+.session--panel .session__title {
+  font-size: 1.06rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.panel-roster {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--prog-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-moderator {
+  font-size: 0.85rem;
+  color: var(--prog-ink-secondary);
+}
+
+.panel-moderator__label {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--prog-teal-dark);
+  margin-right: 6px;
+}
+
+[data-theme="dark"] .panel-moderator__label {
+  color: #5eead4;
+}
+
+.panel-moderator strong {
+  color: var(--prog-ink);
+  font-weight: 700;
+}
+
+.panel-list-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--prog-ink-muted);
+  margin-bottom: 6px;
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+}
+
+.panel-member {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--prog-ink-secondary);
+  line-height: 1.45;
+}
+
+.panel-member__num {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--prog-teal);
+  flex-shrink: 0;
+  min-width: 16px;
+}
+
+.panel-member strong {
+  color: var(--prog-ink);
+  font-weight: 600;
+}
+
+/* 3. MASTERCLASS — Distinct Visual Treatment */
+.session--masterclass {
+  background: var(--prog-teal-tint);
+  border: 1px solid var(--prog-teal-border);
+  border-left: 4px solid var(--prog-teal-dark);
+  box-shadow: inset 3px 0 0 0 var(--prog-navy);
+  padding: 18px 22px 18px 24px;
+}
+
+.session--masterclass .session__tag {
+  background: var(--prog-sheet);
+  color: var(--prog-teal-dark);
+  border: 1.5px solid var(--prog-teal);
+}
+
+[data-theme="dark"] .session--masterclass .session__tag {
+  color: #5eead4;
+  border-color: #2dd4bf;
+}
+
+.session--masterclass .session__title {
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+/* 4. INDUSTRY DEMONSTRATIONS — Grouped Showcase Block */
+.session--demo {
+  background: var(--prog-surface-muted);
+  border: 1px solid var(--prog-border-strong);
+  border-left: 4px solid var(--prog-navy-mid);
+  padding: 18px 22px;
+}
+
+.session--demo .session__tag {
+  background: var(--prog-sheet);
+  color: var(--prog-navy);
+  border: 1px solid var(--prog-navy-mid);
+}
+
+[data-theme="dark"] .session--demo .session__tag {
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.45);
+}
+
+.demo-orgs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.demo-org-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--prog-ink);
+  background: var(--prog-sheet);
+  border: 1px solid var(--prog-border-strong);
+  padding: 5px 12px;
+  border-radius: 4px;
+}
+
+.demo-org-chip::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--prog-teal);
+  flex-shrink: 0;
+}
+
+/* Country Presentations Chips */
+.country-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.country-chip {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--prog-ink);
+  background: var(--prog-navy-soft);
+  border: 1px solid var(--prog-border);
+  padding: 4px 11px;
+  border-radius: 3px;
+}
+
+/* 5. CLOSING REMARKS & CONCLUDING SESSIONS — Clean Concluding Treatment */
+.session--closing {
+  background: var(--prog-navy-soft);
+  border: 1px solid var(--prog-border-strong);
+  border-left: 4px solid var(--prog-navy);
+  border-bottom: 2px solid var(--prog-navy);
+}
+
+.session--closing .session__tag {
+  background: transparent;
+  color: var(--prog-navy);
+  border-color: var(--prog-navy);
+}
+
+[data-theme="dark"] .session--closing .session__tag {
+  color: #e2e8f0;
+  border-color: #94a3b8;
+}
+
+/* 6. INTERLUDE / BREAK / LUNCH / RECEPTION ROWS */
+.session--break {
+  grid-template-columns: 144px minmax(0, 1fr);
+  background: var(--prog-surface-muted);
+  border: 1px dashed var(--prog-border-strong);
+  border-left: 3px solid var(--prog-teal);
+  padding: 11px 20px;
+  align-items: center;
+}
+
+.session--break .session__rail {
+  border-right-color: var(--prog-border);
+  padding-top: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.session--break .session__title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--prog-ink-secondary);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Parallel Breakout Track Blocks (A, B, C)
+   ========================================================================== */
+.breakout-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+  background: var(--prog-teal-tint);
+  border: 1px solid var(--prog-teal-border);
+  border-radius: 4px;
+  font-size: 0.84rem;
+  color: var(--prog-ink-secondary);
+}
+
+.breakout-intro strong {
+  color: var(--prog-ink);
+}
+
+.track-block {
+  margin-bottom: 28px;
+  border: 1px solid var(--prog-border-strong);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--prog-sheet);
+}
+
+.track-block:last-child {
+  margin-bottom: 0;
+}
+
+.track-block.is-hidden {
+  display: none;
+}
+
+.track-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  background: var(--prog-navy);
+  color: #ffffff;
+}
+
+.track-header--teal {
+  background: linear-gradient(90deg, #0b1f3a 0%, #0d4b57 100%);
+}
+
+.track-header--slate {
+  background: linear-gradient(90deg, #0b1f3a 0%, #15355c 100%);
+}
+
+.track-header__title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.track-code {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+.track-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.track-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.track-sessions {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.track-sessions .session {
+  grid-template-columns: 108px minmax(0, 1fr);
+  gap: 18px;
+  padding: 14px 18px;
+}
+
+.track-sessions .session__rail {
+  padding-right: 14px;
+}
+
+/* ==========================================================================
+   Editorial Programme Document Footer (Visible on Screen & A4 Print)
+   ========================================================================== */
+.prog-doc-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding: 20px 48px 24px;
+  background: var(--prog-navy-soft);
+  border-top: 2px solid var(--prog-navy);
+}
+
+[data-theme="dark"] .prog-doc-footer {
+  border-top-color: var(--prog-teal);
+}
+
+.prog-doc-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prog-doc-footer__title {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--prog-ink);
+  letter-spacing: -0.01em;
+}
+
+.prog-doc-footer__org {
+  font-size: 0.78rem;
+  color: var(--prog-ink-muted);
+}
+
+.prog-doc-footer__meta {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prog-doc-footer__date {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--prog-teal-dark);
+}
+
+[data-theme="dark"] .prog-doc-footer__date {
+  color: #5eead4;
+}
+
+.prog-doc-footer__venue {
+  font-size: 0.76rem;
+  color: var(--prog-ink-muted);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media screen and (max-width: 820px) {
+  .programme-stage {
+    padding: 20px 0 56px;
+  }
+
+  .prog-masthead,
+  .agenda-toolbar,
+  .prog-body,
+  .prog-doc-footer {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .prog-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .session,
+  .track-sessions .session,
+  .session--break {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .session__rail {
+    flex-direction: row;
+    align-items: center;
+    border-right: none;
+    border-bottom: 1px solid var(--prog-border);
+    padding-right: 0;
+    padding-bottom: 8px;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prog-doc-footer__meta {
+    text-align: left;
+  }
+}
+
+@media screen and (max-width: 540px) {
+  .prog-logos {
+    gap: 16px;
+  }
+
+  .prog-logo-uidai {
+    height: 36px;
+  }
+
+  .prog-logo-gits-wrap,
+  .prog-logo-gits,
+  [data-theme="dark"] .prog-logo-gits--dark {
+    height: 44px;
+  }
+
+  .prog-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   PRINT-READY A4 PORTRAIT LAYOUT (@page + @media print)
+   High-Resolution Publication Quality for Delegates & Policymakers
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 10mm 11mm 11mm 11mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html {
+    font-size: 11px !important;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f1f33 !important;
+    line-height: 1.38 !important;
+  }
+
+  /* Hide web chrome, interactive filter controls, modals & website footer */
+  .scroll-progress,
+  .gov-bar,
+  .navbar,
+  .agenda-toolbar,
+  .site-footer,
+  .modal-backdrop,
+  .no-print {
+    display: none !important;
+  }
+
+  /* Always reveal every section and track in print regardless of active filter */
+  .prog-section.is-hidden,
+  .track-block.is-hidden {
+    display: block !important;
+  }
+
+  /* Force crisp institutional light print palette even if Dark Mode was enabled */
+  :root,
+  [data-theme="dark"],
+  [data-contrast="high"] {
+    --prog-navy: #0b1f3a !important;
+    --prog-navy-mid: #163357 !important;
+    --prog-navy-soft: #f5f8fb !important;
+    --prog-teal: #0e747a !important;
+    --prog-teal-dark: #0a585d !important;
+    --prog-teal-tint: #eef7f7 !important;
+    --prog-teal-border: #c5e1e3 !important;
+    --prog-sheet: #ffffff !important;
+    --prog-surface-muted: #f8fafc !important;
+    --prog-border: #dce4ec !important;
+    --prog-border-strong: #c2d0de !important;
+    --prog-ink: #0f1f33 !important;
+    --prog-ink-secondary: #334155 !important;
+    --prog-ink-muted: #64748b !important;
+  }
+
+  .prog-logo-gits--light {
+    display: block !important;
+  }
+
+  .prog-logo-gits--dark {
+    display: none !important;
+  }
+
+  .prog-logo-uidai {
+    background: transparent !important;
+    padding: 0 !important;
+    height: 34px !important;
+  }
+
+  .prog-logo-gits-wrap,
+  .prog-logo-gits {
+    height: 42px !important;
+  }
+
+  .programme-stage {
+    background: #ffffff !important;
+    padding: 0 !important;
+    min-height: 0 !important;
+  }
+
+  .programme-stage > .container {
+    max-width: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .programme-sheet {
+    max-width: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+
+  .prog-masthead {
+    padding: 12px 2px 14px !important;
+  }
+
+  .prog-logos {
+    padding-bottom: 10px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .prog-title {
+    font-size: 18.5pt !important;
+    margin-bottom: 3px !important;
+  }
+
+  .prog-subtitle {
+    font-size: 8.6pt !important;
+    margin-bottom: 10px !important;
+  }
+
+  .prog-meta-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    padding-top: 9px !important;
+    gap: 10px !important;
+  }
+
+  .prog-body {
+    padding: 12px 2px 12px !important;
+  }
+
+  .prog-section {
+    margin-bottom: 16px !important;
+  }
+
+  .prog-section-head {
+    padding-bottom: 5px !important;
+    margin-bottom: 9px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .prog-section-title {
+    font-size: 12pt !important;
+  }
+
+  .timeline {
+    gap: 6px !important;
+  }
+
+  .session,
+  .track-sessions .session {
+    padding: 8px 12px !important;
+    gap: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .session {
+    grid-template-columns: 112px minmax(0, 1fr) !important;
+  }
+
+  .track-sessions .session {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+  }
+
+  .session__rail {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    border-right: 1px solid var(--prog-border) !important;
+    border-bottom: none !important;
+    padding-right: 12px !important;
+    padding-bottom: 0 !important;
+    gap: 4px !important;
+  }
+
+  .session--break .session__rail {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 3px !important;
+  }
+
+  .session__time {
+    font-size: 8pt !important;
+  }
+
+  .session__duration {
+    font-size: 6.8pt !important;
+    white-space: normal !important;
+    line-height: 1.25 !important;
+  }
+
+  .session__title {
+    font-size: 9.4pt !important;
+    margin-bottom: 3px !important;
+  }
+
+  .session--keynote .session__title {
+    font-size: 9.8pt !important;
+  }
+
+  .session__speaker,
+  .session__desc,
+  .panel-moderator,
+  .panel-member {
+    font-size: 8.1pt !important;
+    line-height: 1.35 !important;
+  }
+
+  .panel-roster {
+    margin-top: 5px !important;
+    padding-top: 5px !important;
+    gap: 5px !important;
+  }
+
+  .panel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 3px 16px !important;
+  }
+
+  .breakout-intro {
+    padding: 8px 12px !important;
+    margin-bottom: 12px !important;
+    font-size: 8pt !important;
+  }
+
+  .track-block {
+    margin-bottom: 12px !important;
+    break-inside: avoid-page;
+  }
+
+  .track-header {
+    padding: 8px 14px !important;
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .track-sessions {
+    padding: 9px 11px !important;
+    gap: 6px !important;
+  }
+
+  .prog-section--closing {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .prog-doc-footer {
+    padding: 12px 2px !important;
+    margin-top: 14px !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .prog-doc-footer__meta {
+    text-align: right !important;
+  }
+}

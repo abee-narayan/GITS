@@ -36,6 +36,7 @@
       attendHeading: 'Bringing Together the Global Digital Identity Community',
       outcomesHeading: 'Expected outcomes',
       faqHeading: 'Frequently asked questions',
+      agendaPageTitle: 'Global ID-Tech Summit 2027 — Agenda',
       agendaCsTitle: 'Summit Agenda — Coming Soon',
       speakersCsTitle: 'Distinguished Speakers — Coming Soon',
       comingSoonBadge: 'Coming Soon'
@@ -60,6 +61,7 @@
       attendHeading: 'वैश्विक डिजिटल पहचान समुदाय को एक साथ लाना',
       outcomesHeading: 'अपेक्षित परिणाम',
       faqHeading: 'अक्सर पूछे जाने वाले प्रश्न',
+      agendaPageTitle: 'ग्लोबल आईडी-टेक समिट 2027 — कार्यक्रम',
       agendaCsTitle: 'शिखर सम्मेलन कार्यक्रम — शीघ्र आ रहा है',
       speakersCsTitle: 'प्रमुख वक्ता — शीघ्र घोषणा',
       comingSoonBadge: 'शीघ्र आ रहा है'
@@ -466,6 +468,51 @@
     update();
   }
 
+  /* ------------------------------------------------------------------------
+     11. Agenda Programme Track Filters & A4 Print Action
+     ------------------------------------------------------------------------ */
+  function initAgendaProgramme() {
+    const filterBtns = Array.from(document.querySelectorAll('[data-agenda-filter]'));
+    const sections = Array.from(document.querySelectorAll('[data-prog-group]'));
+    const tracks = Array.from(document.querySelectorAll('[data-track-id]'));
+    const printBtn = document.getElementById('printAgendaBtn');
+
+    if (filterBtns.length && sections.length) {
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-agenda-filter');
+
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-pressed', String(active));
+          });
+
+          if (target === 'all') {
+            sections.forEach((s) => s.classList.remove('is-hidden'));
+            tracks.forEach((t) => t.classList.remove('is-hidden'));
+          } else if (target === 'plenary') {
+            sections.forEach((s) => {
+              s.classList.toggle('is-hidden', s.getAttribute('data-prog-group') !== 'plenary');
+            });
+            tracks.forEach((t) => t.classList.remove('is-hidden'));
+          } else {
+            sections.forEach((s) => {
+              s.classList.toggle('is-hidden', s.getAttribute('data-prog-group') !== 'breakouts');
+            });
+            tracks.forEach((t) => {
+              t.classList.toggle('is-hidden', t.getAttribute('data-track-id') !== target);
+            });
+          }
+        });
+      });
+    }
+
+    printBtn?.addEventListener('click', () => {
+      window.print();
+    });
+  }
+
   /* Initialize Everything on DOM Ready */
   document.addEventListener('DOMContentLoaded', () => {
     initUtilityBar();
@@ -477,5 +524,6 @@
     initUtilities();
     initReveal();
     initHeroVortexMotion();
+    initAgendaProgramme();
   });
 })();
