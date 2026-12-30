@@ -1821,6 +1821,61 @@
   font-weight: 600;
 }
 
+/* Nested Sub-Slots Timeline (e.g., Biometrics Pre-Day Hour 1 & Hour 2) */
+.sub-slots {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--prog-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sub-slot {
+  display: grid;
+  grid-template-columns: 158px minmax(0, 1fr);
+  gap: 12px;
+  align-items: baseline;
+  padding: 7px 11px;
+  border-radius: 4px;
+  background: var(--prog-sheet);
+  border: 1px solid var(--prog-border);
+}
+
+.sub-slot__time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--prog-teal-dark);
+  white-space: nowrap;
+}
+
+[data-theme="dark"] .sub-slot__time {
+  color: #5eead4;
+}
+
+.sub-slot__dur {
+  font-weight: 500;
+  color: var(--prog-ink-muted);
+}
+
+.sub-slot__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.82rem;
+  line-height: 1.42;
+}
+
+.sub-slot__body strong {
+  color: var(--prog-ink);
+  font-weight: 700;
+}
+
+.sub-slot__body span {
+  color: var(--prog-ink-secondary);
+}
+
 @media screen and (max-width: 820px) {
   .day-switcher {
     grid-template-columns: 1fr;
@@ -1854,8 +1909,10 @@
     align-items: flex-start;
   }
 
-  .idathon-schedule {
+  .idathon-schedule,
+  .sub-slot {
     grid-template-columns: 1fr;
+    gap: 4px;
   }
 }
 

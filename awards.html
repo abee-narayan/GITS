@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ID Excellence Awards | Global ID-Tech Summit 2027 · UIDAI</title>
+  <meta name="description" content="ID Excellence Awards at the Global ID-Tech Summit 2027. Eight awards recognising the technology, safeguards and public programmes that make identity trusted, private and inclusive." />
+
+  <link rel="icon" type="image/x-icon" href="Favicon/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="Favicon/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="Favicon/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="Favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="Favicon/site.webmanifest" />
+  <meta name="theme-color" content="#101c2a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css?v=8" />
+  <link rel="stylesheet" href="css/awards.css?v=1" />
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Government & Accessibility Utility Bar -->
+  <div class="gov-bar" role="region" aria-label="Government of India & Accessibility Controls">
+    <div class="container gov-bar__inner">
+      <div class="gov-bar__identity">
+        <span class="gov-bar__dot" aria-hidden="true"></span>
+        <span class="gov-bar__text" data-i18n="govBanner">Government of India · Ministry of Electronics &amp; IT (MeitY) · Unique Identification Authority of India (UIDAI)</span>
+        <span class="gov-bar__sep" aria-hidden="true">|</span>
+        <a href="#main-content" class="gov-bar__skip" data-i18n="skipMain">Skip to Main Content</a>
+      </div>
+
+      <div class="gov-bar__controls">
+        <div class="control-group" role="group" aria-label="Language Selector">
+          <button type="button" class="ctrl-btn is-active" data-lang-btn="en" aria-pressed="true">EN</button>
+          <button type="button" class="ctrl-btn" data-lang-btn="hi" aria-pressed="false">हिंदी</button>
+        </div>
+
+        <div class="control-group" role="group" aria-label="Accessibility Controls">
+          <span class="control-label">Accessibility:</span>
+          <button type="button" class="ctrl-btn" id="fontDecrease" aria-label="Decrease text size">A-</button>
+          <button type="button" class="ctrl-btn" id="fontReset" aria-label="Reset text size">A</button>
+          <button type="button" class="ctrl-btn" id="fontIncrease" aria-label="Increase text size">A+</button>
+          <button type="button" class="ctrl-btn ctrl-btn--contrast" id="contrastToggle" aria-pressed="false">Contrast</button>
+        </div>
+
+        <div class="control-group">
+          <button type="button" class="ctrl-btn" id="themeToggle" aria-label="Toggle colour theme" aria-pressed="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            <span>Light</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Sticky Navigation -->
+  <header class="navbar">
+    <div class="container navbar__inner">
+      <a href="index.html" class="brand" aria-label="Global ID-Tech Summit 2027 Home">
+        <span class="brand__logo-wrap">
+          <img src="GITS%20Logo%20PNG.png" alt="Global ID Tech Summit 2027" class="brand__logo-img brand__logo-img--light" />
+          <img src="GITS%20Logo%20PNG.png" alt="" aria-hidden="true" class="brand__logo-layer brand__logo-layer--emblem" />
+          <img src="GITS%20Logo%20PNG.png" alt="" aria-hidden="true" class="brand__logo-layer brand__logo-layer--text" />
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="index.html#about" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="index.html#focus-areas" class="nav-link" data-i18n="navFocus">Focus areas</a>
+        <a href="index.html#who-will-attend" class="nav-link" data-i18n="navAttend">Who will attend</a>
+        <a href="agenda.html" class="nav-link">
+          <span data-i18n="navAgenda">Agenda</span>
+        </a>
+        <a href="awards.html" class="nav-link is-active" aria-current="page">
+          <span data-i18n="navAwards">Awards</span>
+        </a>
+        <a href="speakers.html" class="nav-link">
+          <span data-i18n="navSpeakers">Speakers</span>
+          <span class="nav-badge">Soon</span>
+        </a>
+        <a href="#faq" class="nav-link" data-i18n="navFaq">FAQ</a>
+        <a href="#contact" class="nav-link" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div class="navbar__actions">
+        <button type="button" class="btn btn--primary" data-open-register data-i18n="registerBtn">Register</button>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="awards-page">
+    <!-- ====================================================================
+         1. AWARDS HERO SECTION
+         ==================================================================== -->
+    <section id="top" class="aw-hero" aria-labelledby="awards-hero-title">
+      <img src="assets/awards-backdrop.jpeg" alt="" aria-hidden="true" class="aw-hero__bg" />
+      <div class="aw-hero__scrim" aria-hidden="true"></div>
+
+      <div class="awards-container aw-hero__inner">
+        <div class="aw-hero__copy">
+          <span class="aw-hero__pill">
+            <span class="aw-hero__pill-dot" aria-hidden="true"></span>
+            28 January 2027 <span class="aw-hero__pill-sep" aria-hidden="true">|</span> Bengaluru, India
+          </span>
+
+          <p class="awards-eyebrow awards-eyebrow--gold">Global ID-Tech Summit 2027</p>
+          <h1 id="awards-hero-title" class="aw-hero__title">ID Excellence<br />Awards</h1>
+
+          <div class="aw-hero__ribbon">Celebrating Excellence in Digital Identity</div>
+
+          <p class="aw-hero__desc">
+            Eight awards recognising the technology, safeguards and public programmes that make identity trusted, private and inclusive — presented at the Summit in Bengaluru.
+          </p>
+
+          <div class="aw-hero__actions">
+            <a href="#awards" class="aw-btn-saffron">
+              Explore the Awards
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+            </a>
+            <a href="#apply" class="aw-btn-glass">How to apply</a>
+          </div>
+        </div>
+
+        <!-- Key Dates Live Card -->
+        <div class="aw-dates-card">
+          <div class="aw-card-top-bar" aria-hidden="true"></div>
+          <div class="aw-dates-card__body">
+            <div class="aw-dates-card__head">
+              <span class="aw-dates-card__kicker">Key dates</span>
+              <span id="awStatusPill" class="aw-status-pill" role="status"></span>
+            </div>
+            <p id="awDatesHeadline" class="aw-dates-card__headline"></p>
+            <p id="awDatesSub" class="aw-dates-card__sub"></p>
+
+            <ol id="awDatesList" class="aw-dates-list"></ol>
+
+            <div class="aw-dates-card__foot">
+              <span class="aw-dates-card__meta">8 awards · Taj Yelahanka, Bengaluru</span>
+              <a id="awDatesCta" href="#apply" class="aw-dates-card__cta">How to apply</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="aw-tricolor" aria-hidden="true"><span></span><span></span><span></span></div>
+    </section>
+
+    <!-- ====================================================================
+         2. ABOUT THE AWARDS
+         ==================================================================== -->
+    <section id="about" class="aw-about" aria-labelledby="aw-about-heading">
+      <div class="awards-container aw-about__inner">
+        <div class="aw-about__copy">
+          <p class="awards-eyebrow">Overview</p>
+          <h2 id="aw-about-heading" class="awards-h2">About the Awards</h2>
+          <p class="aw-about__lead">
+            The world has committed to a legal identity for everyone by 2030. Yet hundreds of millions still cannot prove who they are, and AI is making identity easier to fake.
+          </p>
+          <p class="aw-about__body">
+            The ID Excellence Awards recognise the work closing that gap: the technology that verifies identity, the safeguards that keep it trusted, and the programmes that bring it to everyone. Winners are chosen by an international jury and honoured at the Global ID-Tech Summit.
+          </p>
+          <div class="aw-about__pills">
+            <span class="aw-seg-pill"><span class="aw-seg-pill__dot" aria-hidden="true" style="background: #f2671d;"></span>Technology &amp; Innovation</span>
+            <span class="aw-seg-pill"><span class="aw-seg-pill__dot" aria-hidden="true" style="background: #2563eb;"></span>Security, Privacy &amp; Fraud</span>
+            <span class="aw-seg-pill"><span class="aw-seg-pill__dot" aria-hidden="true" style="background: #15803d;"></span>Adoption &amp; Impact</span>
+          </div>
+        </div>
+
+        <div class="aw-why-card">
+          <div class="aw-card-top-bar" aria-hidden="true"></div>
+          <div class="aw-why-card__body">
+            <p class="aw-why-card__kicker">Why it matters</p>
+            <dl class="aw-why-list">
+              <div class="aw-why-item">
+                <span class="aw-why-item__icon" aria-hidden="true" style="background: rgba(242, 103, 29, 0.16);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FB923C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h3M6 16c.6-1.4 1.7-2 3-2s2.4.6 3 2"/></svg>
+                </span>
+                <div>
+                  <dt>800 million</dt>
+                  <dd>people worldwide still cannot prove who they are</dd>
+                </div>
+              </div>
+              <div class="aw-why-item">
+                <span class="aw-why-item__icon" aria-hidden="true" style="background: rgba(250, 179, 27, 0.14);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FAB31B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg>
+                </span>
+                <div>
+                  <dt>2.8 billion</dt>
+                  <dd>have no trusted digital ID to use online</dd>
+                </div>
+              </div>
+              <div class="aw-why-item">
+                <span class="aw-why-item__icon" aria-hidden="true" style="background: rgba(37, 99, 235, 0.2);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M12 8v4M12 16h.01"/></svg>
+                </span>
+                <div>
+                  <dt>1 in 5</dt>
+                  <dd>biometric fraud attempts now use a deepfake</dd>
+                </div>
+              </div>
+            </dl>
+            <p class="aw-why-card__foot">These awards honour the people and products closing these gaps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. AWARD CATEGORIES
+         ==================================================================== -->
+    <section id="awards" class="aw-categories" aria-labelledby="aw-categories-heading">
+      <div class="awards-container aw-categories__inner">
+        <p class="awards-eyebrow">Award categories</p>
+        <div class="aw-categories__head">
+          <h2 id="aw-categories-heading" class="awards-h2">Eight awards. Three segments.</h2>
+          <p class="aw-categories__hint">Select an award to see eligibility and how it's judged.</p>
+        </div>
+
+        <div id="awSegTabs" class="aw-tabs" role="tablist" aria-label="Award segments"></div>
+        <p id="awSegStatus" class="aw-seg-status" role="status"></p>
+
+        <div id="awCardsGrid" class="aw-cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. TIMELINE
+         ==================================================================== -->
+    <section id="how" class="aw-timeline" aria-labelledby="aw-timeline-heading">
+      <div class="awards-container aw-timeline__inner">
+        <p class="awards-eyebrow">Timeline</p>
+        <h2 id="aw-timeline-heading" class="awards-h2">From nomination to the stage</h2>
+        <ol id="awStepsList" class="aw-steps"></ol>
+        <p class="aw-timeline__note">Dates are indicative. Any change will be posted here.</p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. HOW TO APPLY
+         ==================================================================== -->
+    <section id="apply" class="aw-apply" aria-labelledby="aw-apply-heading">
+      <div class="awards-container aw-apply__inner">
+        <div class="aw-apply__guide">
+          <p class="awards-eyebrow">How to apply</p>
+          <h2 id="aw-apply-heading" class="awards-h2">Three steps to nominate</h2>
+          <p class="aw-apply__desc">
+            Each award has its own nomination form. Get the form, fill it in, and email it to the Global ID-Tech Summit Secretariat.
+          </p>
+
+          <ol class="aw-how-steps">
+            <li>
+              <span class="aw-how-steps__num">1</span>
+              <span class="aw-how-steps__copy">
+                <strong>Get your form</strong>
+                Enter your details and choose an award. Download the form (Word) straight away, or have it sent to your email.
+              </span>
+            </li>
+            <li>
+              <span class="aw-how-steps__num">2</span>
+              <span class="aw-how-steps__copy">
+                <strong>Fill it in</strong>
+                Answer all six questions and add supporting evidence, such as test reports or certifications, in the Appendix.
+              </span>
+            </li>
+            <li>
+              <span class="aw-how-steps__num">3</span>
+              <span class="aw-how-steps__copy">
+                <strong>Email it by 18 January 2027</strong>
+                Attach the completed form and use the subject line below. One email per award.
+              </span>
+            </li>
+          </ol>
+
+          <div class="aw-email-box">
+            <div style="min-width: 0;">
+              <div class="aw-email-box__label">Send your completed form to</div>
+              <a href="mailto:globalidtechsummit@uidai.net.in" class="aw-email-box__addr">globalidtechsummit@uidai.net.in</a>
+            </div>
+            <button type="button" class="aw-copy-btn" data-aw-copy-email>Copy email</button>
+          </div>
+
+          <div class="aw-subject-box">
+            <div class="aw-subject-box__kicker">
+              <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>
+              Subject line (mandatory)
+            </div>
+            <p class="aw-subject-box__pattern">GITS Awards 2027 | Cat [No.] | [Award name] | [Organisation name]</p>
+            <p class="aw-subject-box__ex">
+              <strong>Example:</strong> <code>GITS Awards 2027 | Cat 03 | ID-Tech Startup of the Year | ABC Technologies Pvt Ltd</code>
+            </p>
+            <p class="aw-subject-box__warn">
+              Emails without this subject line may not be processed. Forms received after 18 January 2027 will not be considered.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 1 Form Card -->
+        <div class="aw-form-card">
+          <!-- Form Pane -->
+          <div id="awFormPane">
+            <p class="aw-form-card__kicker">Step 1</p>
+            <h3 class="aw-form-card__title">Get your nomination form</h3>
+            <p class="aw-form-card__sub">Tell us who you are and choose an award. Open to organisations in India and worldwide.</p>
+
+            <div class="aw-form-stack">
+              <div class="aw-hp" aria-hidden="true">
+                <label for="f-website">Website (leave this empty)</label>
+                <input id="f-website" type="text" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="aw-form-grid">
+                <div class="aw-field">
+                  <label for="f-name" class="aw-label">Name <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                  <input id="f-name" class="aw-inp" type="text" autocomplete="name" maxlength="80" aria-required="true" aria-invalid="false" aria-describedby="err-name" placeholder="Full name" />
+                  <span id="err-name" class="aw-err"></span>
+                </div>
+
+                <div class="aw-field">
+                  <label for="f-company" class="aw-label">Organisation name <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                  <input id="f-company" class="aw-inp" type="text" autocomplete="organization" maxlength="120" aria-required="true" aria-invalid="false" aria-describedby="err-company" placeholder="Company, institution or govt body" />
+                  <span id="err-company" class="aw-err"></span>
+                </div>
+
+                <div class="aw-field">
+                  <label for="f-email" class="aw-label">Work email ID <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                  <input id="f-email" class="aw-inp" type="email" inputmode="email" autocomplete="email" spellcheck="false" maxlength="254" aria-required="true" aria-invalid="false" aria-describedby="err-email" placeholder="name@organisation.com" />
+                  <span id="err-email" class="aw-err"></span>
+                </div>
+
+                <div class="aw-field">
+                  <label for="f-country" class="aw-label">Organisation's country <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                  <select id="f-country" class="aw-inp aw-select" autocomplete="country" aria-required="true" aria-invalid="false" aria-describedby="err-country"></select>
+                  <span id="err-country" class="aw-err"></span>
+                </div>
+              </div>
+
+              <div class="aw-field">
+                <label for="f-phone" class="aw-label">Contact number <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                <div class="aw-phone-row">
+                  <label for="f-cc" class="awards-sr">Country code</label>
+                  <select id="f-cc" class="aw-inp aw-cc-select" autocomplete="tel-country-code"></select>
+                  <input id="f-phone" class="aw-inp" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="20" aria-required="true" aria-invalid="false" aria-describedby="err-phone hint-phone" placeholder="98765 43210" />
+                </div>
+                <span id="err-phone" class="aw-err"></span>
+                <span id="hint-phone" class="aw-hint"></span>
+              </div>
+
+              <div class="aw-field">
+                <label for="f-cat" class="aw-label">Award you are applying for <span class="aw-req" aria-hidden="true">*</span><span class="awards-sr">(required)</span></label>
+                <select id="f-cat" class="aw-inp aw-select" aria-required="true" aria-invalid="false" aria-describedby="err-cat"></select>
+                <span id="err-cat" class="aw-err"></span>
+                <button type="button" id="awCheckEligBtn" class="aw-text-link" hidden>Check eligibility for this award first</button>
+              </div>
+
+              <div class="aw-field">
+                <label for="f-consent" class="aw-consent">
+                  <input id="f-consent" type="checkbox" aria-required="true" aria-invalid="false" aria-describedby="err-consent" />
+                  <span>I confirm these details are correct and that I'm authorised to nominate on behalf of this organisation. UIDAI may use them to send the form and contact me about this nomination.</span>
+                </label>
+                <span id="err-consent" class="aw-err"></span>
+              </div>
+
+              <div id="awReadyActions" class="aw-form-actions" hidden>
+                <a id="awDownloadLink" href="#apply" download="" class="aw-btn-saffron">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+                  Download form (Word)
+                </a>
+                <button type="button" id="awEmailBtn" class="aw-btn-outline">
+                  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                  Email me the form
+                </button>
+              </div>
+
+              <div id="awDisabledActions" class="aw-form-actions">
+                <button type="button" class="aw-btn-disabled" aria-disabled="true" data-aw-touch-all>Download form (Word)</button>
+                <button type="button" class="aw-btn-disabled aw-btn-disabled--outline" aria-disabled="true" data-aw-touch-all>Email me the form</button>
+              </div>
+
+              <p id="awGateLine" class="aw-gate-line" role="status" aria-live="polite"></p>
+              <p class="aw-privacy-note">
+                We use your details only to send you the form and to contact you about your nomination. Requests are checked for spam and limited per person.
+              </p>
+            </div>
+          </div>
+
+          <!-- Confirmation / Next Steps Pane -->
+          <div id="awDonePane" class="aw-done-stack" hidden>
+            <div class="aw-done-banner" role="status">
+              <span class="aw-done-banner__icon" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              </span>
+              <div style="min-width: 0;">
+                <div id="awDoneTitle" class="aw-done-banner__title"></div>
+                <div id="awDoneSub" class="aw-done-banner__sub"></div>
+                <a id="awDoneAgain" href="#apply" download="" class="aw-done-banner__again"></a>
+              </div>
+            </div>
+
+            <div>
+              <p class="aw-form-card__kicker">Next steps</p>
+              <h3 class="aw-form-card__title">Fill it in, then email it to us</h3>
+              <p class="aw-form-card__sub" style="margin-bottom: 0;">
+                Send the completed form by <strong style="color: var(--text-primary);">18 January 2027</strong>. Use this exact subject line:
+              </p>
+            </div>
+
+            <div class="aw-done-subject">
+              <div class="aw-done-subject__head">
+                <span class="aw-done-subject__label">Your subject line</span>
+                <button type="button" id="awCopySubjBtn" class="aw-copy-btn aw-copy-btn--sm">Copy</button>
+              </div>
+              <p id="awDoneSubject" class="aw-done-subject__text"></p>
+              <div class="aw-done-subject__to">
+                <span>To: <strong>globalidtechsummit@uidai.net.in</strong></span>
+                <button type="button" class="aw-copy-btn aw-copy-btn--sm" data-aw-copy-email>Copy email</button>
+              </div>
+            </div>
+
+            <a id="awOpenMailBtn" href="mailto:globalidtechsummit@uidai.net.in" class="aw-btn-saffron">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+              Open email to send your form
+            </a>
+
+            <p class="aw-attach-note">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto; margin-top: 2px;"><path d="M21 12.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg>
+              <span>Remember to attach your completed form. Email app didn't open? Send it from your usual email to the address above.</span>
+            </p>
+
+            <button type="button" id="awAnotherBtn" class="aw-text-link" style="min-height: 36px; font-size: 14px;">Apply for another award</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. FAQ SECTION
+         ==================================================================== -->
+    <section id="faq" class="aw-faq" aria-labelledby="aw-faq-heading">
+      <div class="awards-container awards-container--narrow aw-faq__inner">
+        <p class="awards-eyebrow awards-eyebrow--center">Information desk</p>
+        <h2 id="aw-faq-heading" class="awards-h2" style="text-align: center; margin-top: 12px;">Frequently asked questions</h2>
+        <div id="awFaqList" class="aw-faq__list"></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. AWARDS FOOTER
+         ==================================================================== -->
+    <footer id="contact" class="aw-footer">
+      <img src="assets/awards-backdrop.jpeg" alt="" aria-hidden="true" class="aw-footer__bg" />
+
+      <div class="awards-container aw-footer__top">
+        <div class="aw-footer__col-left">
+          <a href="index.html" class="footer-brand" aria-label="Global ID Tech Summit 2027 Home">
+            <img src="GITS%20Logo%20PNG.png" alt="Global ID Tech Summit 2027" class="footer-brand__layer footer-brand__layer--emblem" />
+            <img src="GITS%20Logo%20PNG.png" alt="" aria-hidden="true" class="footer-brand__layer footer-brand__layer--text" />
+          </a>
+          <h2 class="aw-footer__h2">Organised by UIDAI</h2>
+          <p class="aw-footer__prose">
+            The Unique Identification Authority of India is a statutory authority established under the Aadhaar Act, 2016, under the Ministry of Electronics and Information Technology, Government of India. Through the Summit and these awards, UIDAI brings the global identity community together.
+          </p>
+        </div>
+
+        <div class="aw-footer__col-right">
+          <h2 class="aw-footer__h2 aw-footer__h2--flush">Questions about the Awards?</h2>
+          <p class="aw-footer__prose" style="margin-top: 12px;">
+            Eligibility, accessibility support or trouble with the form — write to us.
+          </p>
+
+          <div class="aw-footer__card">
+            <div class="aw-footer__card-label">Global ID-Tech Summit Secretariat</div>
+            <a href="mailto:globalidtechsummit@uidai.net.in" class="aw-footer__card-email">globalidtechsummit@uidai.net.in</a>
+            <div>
+              <button type="button" class="aw-footer__copy-btn" data-aw-copy-email>Copy email</button>
+            </div>
+          </div>
+
+          <div class="aw-footer__meta-grid">
+            <div class="aw-footer__meta-card">
+              <div class="aw-footer__meta-kicker">Ceremony</div>
+              <div class="aw-footer__meta-val">28 January 2027</div>
+            </div>
+            <div class="aw-footer__meta-card">
+              <div class="aw-footer__meta-kicker">Venue</div>
+              <div class="aw-footer__meta-val">Taj Yelahanka, Bengaluru</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="awards-container aw-footer__mid">
+        <nav class="aw-footer__nav" aria-label="Footer">
+          <a href="index.html#about">About the Summit</a>
+          <a href="#awards">Award categories</a>
+          <a href="#apply">Apply</a>
+          <a href="#faq">FAQs</a>
+          <a href="index.html">Privacy Policy</a>
+        </nav>
+
+        <div class="aw-footer__social">
+          <a href="https://x.com/UIDAI" aria-label="UIDAI on X" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
+          </a>
+          <a href="https://www.linkedin.com/company/unique-identification-authority-of-india-uidai-" aria-label="UIDAI on LinkedIn" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zM9.5 9.75h3.8v1.6h.06c.53-1 1.84-2.06 3.8-2.06 4.06 0 4.8 2.67 4.8 6.15V21h-4v-4.98c0-1.19-.02-2.72-1.66-2.72-1.66 0-1.92 1.3-1.92 2.63V21h-4V9.75z"/></svg>
+          </a>
+          <a href="https://www.instagram.com/aadhaar_official" aria-label="Aadhaar on Instagram" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+          </a>
+          <a href="https://www.youtube.com/@aadhaaruidai" aria-label="Aadhaar UIDAI on YouTube" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="awards-container aw-footer__bottom">
+        <strong>Global ID-Tech Summit 2027</strong> · Organised by the Unique Identification Authority of India (UIDAI) · 28 January 2027 | Bengaluru, India<br />
+        &copy; 2027 Unique Identification Authority of India (UIDAI). All Rights Reserved.
+      </div>
+    </footer>
+
+    <!-- ====================================================================
+         8. AWARD DETAILS MODAL / DRAWER
+         ==================================================================== -->
+    <div id="awModal" class="aw-modal" hidden>
+      <button type="button" id="awModalBackdrop" class="aw-modal__backdrop" aria-label="Close award details"></button>
+      <div role="dialog" aria-modal="true" aria-labelledby="awModalTitle" class="aw-modal__panel">
+        <div id="awModalBar" class="aw-modal__bar" aria-hidden="true"></div>
+        <div class="aw-modal__head">
+          <div class="aw-modal__head-row">
+            <div style="min-width: 0;">
+              <span id="awModalKicker" class="aw-modal__kicker"></span>
+              <h2 id="awModalTitle" class="aw-modal__title"></h2>
+              <div id="awModalChips" class="aw-modal__chips"></div>
+            </div>
+            <button type="button" id="awModalClose" class="aw-modal__close" aria-label="Close">
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="aw-modal__body">
+          <div class="aw-modal__left">
+            <div>
+              <h3 id="awModalSec1" class="aw-modal__sec-h">What it recognises</h3>
+              <p id="awModalObjective" class="aw-modal__objective"></p>
+            </div>
+            <div>
+              <h3 id="awModalSec2" class="aw-modal__sec-h">Who can apply</h3>
+              <p id="awModalWho" class="aw-modal__who"></p>
+            </div>
+            <div>
+              <h3 id="awModalSec3" class="aw-modal__sec-h" style="margin-bottom: 4px;">How it's judged</h3>
+              <p class="aw-modal__judge-hint">Six written questions in the nomination form, weighted to a total of 100%.</p>
+              <ol id="awModalAreas" class="aw-areas-grid"></ol>
+            </div>
+          </div>
+
+          <div class="aw-modal__right">
+            <h3 id="awModalSec4" class="aw-modal__sec-h" style="margin-bottom: 0;">Eligibility checklist</h3>
+            <p id="awModalEligHint" class="aw-elig-hint"></p>
+            <div id="awModalRegions" class="aw-region-toggle" role="radiogroup" aria-label="Nominee type" hidden></div>
+            <ul id="awModalChecks" class="aw-checks"></ul>
+          </div>
+        </div>
+
+        <div class="aw-modal__foot">
+          <div class="aw-modal__nav">
+            <button type="button" id="awModalPrev" class="aw-modal__nav-btn">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+              <span><span class="awards-sr">Previous: </span><span id="awModalPrevLabel"></span></span>
+            </button>
+            <button type="button" id="awModalNext" class="aw-modal__nav-btn">
+              <span><span class="awards-sr">Next: </span><span id="awModalNextLabel"></span></span>
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex: 0 0 auto;"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+          <a href="#apply" id="awModalApply" class="aw-btn-saffron aw-modal__apply">
+            Apply for this award
+            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Portal Registration Modal (for Header Register Button) -->
+  <div class="modal-backdrop" id="registerModal" role="dialog" aria-modal="true" aria-labelledby="registerModalTitle" aria-hidden="true">
+    <div class="modal">
+      <div class="modal__header">
+        <div>
+          <h2 class="modal__title" id="registerModalTitle">Register Interest</h2>
+          <p class="modal__sub">Global ID-Tech Summit 2027 · 28 Jan 2027 · Taj Yelahanka, Bengaluru</p>
+        </div>
+        <button type="button" class="modal__close" data-close-modal aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form class="form-grid" id="registerForm">
+        <div class="form-field">
+          <label for="regName">Full Name *</label>
+          <input type="text" id="regName" name="name" placeholder="Dr. / Mr. / Ms. Full Name" required />
+        </div>
+        <div class="form-field">
+          <label for="regEmail">Official Email Address *</label>
+          <input type="email" id="regEmail" name="email" placeholder="name@organisation.org" required />
+        </div>
+        <div class="form-field">
+          <label for="regOrg">Organisation / Ministry / Institution *</label>
+          <input type="text" id="regOrg" name="organisation" placeholder="e.g., National ID Authority / Research Institute" required />
+        </div>
+        <div class="form-field">
+          <label for="regGroup">Primary Working Group of Interest</label>
+          <select id="regGroup" name="workingGroup">
+            <option value="wg1">WG1 — Biometrics Across Physical &amp; Digital Worlds</option>
+            <option value="wg2">WG2 — AI &amp; Cybersecurity</option>
+            <option value="wg3">WG3 — Global Interoperability</option>
+            <option value="all">All Plenary &amp; Working Group Sessions</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn--primary btn--lg" style="width: 100%; margin-top: 6px;">Submit Registration Interest</button>
+      </form>
+      <div class="modal__success" id="registerSuccess">
+        <div class="modal__success-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h3 style="font-family: var(--font-display); font-size: 1.25rem; margin-bottom: 8px;">Registration Interest Received</h3>
+        <p style="color: var(--text-secondary); font-size: 0.94rem; margin-bottom: 22px;">
+          Thank you for expressing your interest in the Global ID-Tech Summit 2027. The Secretariat will share formal accreditation details shortly.
+        </p>
+        <button type="button" class="btn btn--outline" id="registerResetBtn">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/awards.js?v=1"></script>
+</body>
+</html>
