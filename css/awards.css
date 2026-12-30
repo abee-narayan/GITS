@@ -10,6 +10,10 @@
   font-size: 16px;
 }
 
+.awards-page [hidden] {
+  display: none !important;
+}
+
 .awards-container {
   max-width: 1220px;
   margin: 0 auto;
@@ -1349,12 +1353,34 @@
   word-break: break-word;
 }
 
-.aw-done-banner__again {
-  display: inline-block;
-  margin-top: 8px;
-  font-size: 14px;
+.aw-id-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.aw-id-box__label {
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
-  color: #14532d;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.aw-id-box__code {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
 }
 
 .aw-done-subject {

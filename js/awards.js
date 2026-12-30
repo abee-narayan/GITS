@@ -234,18 +234,17 @@
   ];
 
   const STEPS = [
-    { date: '4 Jan 2027', title: 'Nominations open', body: "Download your award's nomination form from this page.", tone: 'o' },
-    { date: '18 Jan 2027', title: 'Nominations close', body: 'Last day to email your completed form to the Secretariat.', tone: 'o' },
-    { date: '12 Jan 2027', title: 'Eligibility check', body: 'We may ask you for more information.', tone: 'b' },
-    { date: '18 Jan 2027', title: 'Finalists', body: 'Top 3–4 per award go to the jury.', tone: 'b' },
-    { date: '20–22 Jan 2027', title: 'Jury decides', body: 'Experts from government, industry, academia and abroad pick one winner per award.', tone: 'g' },
+    { date: '4 Jan 2027', title: 'Nominations open', body: 'Fill in the registration form on this page to get your Nomination ID and submit by email.', tone: 'o' },
+    { date: '18 Jan 2027', title: 'Applications close', body: 'Last day to submit your nomination email to the Secretariat. One email per award.', tone: 'o' },
+    { date: '20 Jan 2027', title: 'Shortlist & pitch deck', body: 'Shortlisted candidates are contacted for additional information and a pitch deck.', tone: 'b' },
+    { date: '22 Jan 2027', title: 'Jury results', body: 'Experts from government, industry, academia and abroad convey the final results.', tone: 'g' },
     { date: '28 Jan 2027', title: 'Awards Ceremony', body: 'Winners honoured at the Summit, Taj Yelahanka, Bengaluru.', tone: 'y' }
   ];
 
   const FAQS = [
     {
       q: 'How do I apply?',
-      a: "In the How to apply section, enter your details and choose an award. Download that award's nomination form (Word) or have it sent to your email. Fill it in and email it to globalidtechsummit@uidai.net.in by 18 January 2027, with the subject line: GITS Awards 2027 | Cat [No.] | [Award name] | [Organisation name]."
+      a: 'In the How to apply section, fill in your details and choose an award to generate your unique Nomination ID. Submit your nomination directly by email to globalidtechsummit@uidai.net.in by 18 January 2027 using the generated subject line. One email per award.'
     },
     {
       q: 'Who can apply?',
@@ -253,15 +252,15 @@
     },
     {
       q: 'Can I apply for more than one award?',
-      a: 'Yes. Use the form for each award and send each one in a separate email, with its own subject line.'
+      a: 'Yes. Complete the registration form for each award to receive a Nomination ID and send each nomination in a separate email, with its own subject line.'
     },
     {
       q: 'Can I update my nomination after sending it?',
-      a: 'Yes. Email updated information or evidence to globalidtechsummit@uidai.net.in, quoting your original subject line. If you send a form more than once, the last copy received before the deadline is evaluated.'
+      a: 'Yes. Email updated information to globalidtechsummit@uidai.net.in, quoting your Nomination ID and original subject line before 18 January 2027.'
     },
     {
       q: 'How are winners chosen?',
-      a: 'The Process Partner and UIDAI check eligibility and shortlist the top 3–4 nominations per award. A multi-stakeholder jury of international experts, government, industry, the startup ecosystem and academia then selects one winner per award.'
+      a: 'Applications close on 18 January 2027. On 20 January 2027, shortlisted candidates are asked for additional information and a pitch deck. A multi-stakeholder jury of international experts, government, industry, the startup ecosystem and academia then conveys the results on 22 January 2027.'
     },
     {
       q: 'When are the winners announced?',
@@ -395,9 +394,10 @@
     startedAt: Date.now(),
     attempts: loadAttempts(),
     notice: '',
-    done: null,
+    done: false,
+    nominationId: '',
     copiedEmail: false,
-    copiedSubj: false,
+    copiedId: false,
     lastOpener: null
   };
 
@@ -449,13 +449,13 @@
       open: {
         pill: 'Open now', pillBg: 'rgba(34,197,94,0.16)', pillFg: '#BBF7D0', pillDot: '#22C55E',
         headline: 'Nominations are open',
-        sub: left <= 1 ? 'Last day to apply: nominations close 18 January 2027.' : left + ' days left: nominations close 18 January 2027.',
+        sub: left <= 1 ? 'Last day to apply: applications close 18 January 2027.' : left + ' days left: applications close 18 January 2027.',
         cta: 'How to apply', ctaHref: '#apply'
       },
       review: {
-        pill: 'Nominations closed', pillBg: 'rgba(148,163,184,0.18)', pillFg: '#E2E8F0', pillDot: '#94A3B8',
-        headline: 'The jury is reviewing entries',
-        sub: 'Winners will be announced at the Awards Ceremony on 28 January 2027.',
+        pill: 'Applications closed', pillBg: 'rgba(148,163,184,0.18)', pillFg: '#E2E8F0', pillDot: '#94A3B8',
+        headline: 'Shortlisting & jury review',
+        sub: 'Shortlisted candidates are contacted on 20 January; jury results are conveyed on 22 January 2027.',
         cta: 'See the award categories', ctaHref: '#awards'
       },
       done: {
@@ -475,8 +475,8 @@
 
     const base = [
       { date: '4 Jan 2027', label: 'Nominations open' },
-      { date: '18 Jan 2027', label: 'Nominations close' },
-      { date: '12–22 Jan 2027', label: 'Evaluation & jury' },
+      { date: '18 Jan 2027', label: 'Applications close' },
+      { date: '20–22 Jan 2027', label: 'Shortlist, pitch deck & jury results' },
       { date: '28 Jan 2027', label: 'Awards Ceremony, Bengaluru' }
     ];
 
@@ -796,9 +796,31 @@
     return Math.max(1, Math.ceil((recent[0] + RATE.windowMs - now) / 60000));
   }
 
-  function subjectFor(f) {
+  function generateNominationId(catNum) {
+    const code = String(Math.floor(1000 + Math.random() * 9000));
+    return `GITS-27-C${catNum}-${code}`;
+  }
+
+  function subjectFor(f, nomId) {
     const a = AWARDS.find((x) => x.num === f.cat);
-    return 'GITS Awards 2027 | Cat ' + (a ? a.num : '[No.]') + ' | ' + (a ? a.title : '[Award name]') + ' | ' + (oneLine(f.company) || '[Organisation name]');
+    return 'GITS Awards 2027 | ' + (nomId || '[Nomination ID]') + ' | Cat ' + (a ? a.num : '[No.]') + ' | ' + (a ? a.title : '[Award name]') + ' | ' + (oneLine(f.company) || '[Organisation name]');
+  }
+
+  function buildMailHref(f, picked, nomId) {
+    const pr = CC[f.cc] || CC.IN;
+    const subject = subjectFor(f, nomId);
+    const body =
+      'Dear Global ID-Tech Summit Secretariat,\n\n' +
+      'Please find below our nomination registration details for the Global ID-Tech Summit 2027 ID Excellence Awards.\n\n' +
+      'Nomination ID: ' + nomId + '\n' +
+      'Award Category: Cat ' + picked.num + ' – ' + picked.title + '\n' +
+      'Organisation: ' + oneLine(f.company) + '\n' +
+      'Country: ' + (CC[f.country] ? CC[f.country].name : '') + '\n' +
+      'Contact Person: ' + oneLine(f.name) + '\n' +
+      'Work Email: ' + f.email.trim() + '\n' +
+      'Contact Number: +' + pr.code + ' ' + f.phone.trim() + '\n\n' +
+      'Regards,\n' + oneLine(f.name);
+    return 'mailto:globalidtechsummit@uidai.net.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
   }
 
   function touchAll() {
@@ -806,28 +828,30 @@
     renderFormUI();
   }
 
-  function submitForm(kind, ev) {
-    const stop = () => { if (ev && ev.preventDefault) ev.preventDefault(); };
+  function submitForm(ev) {
+    if (ev && ev.preventDefault) ev.preventDefault();
     if (Object.values(computeErrors()).some(Boolean)) {
-      stop();
+      touchAll();
+      return;
+    }
+    const picked = AWARDS.find((a) => a.num === state.f.cat);
+    if (!picked) {
       touchAll();
       return;
     }
     if (state.f.hp) {
-      if (kind === 'email') stop();
-      state.done = kind;
+      state.nominationId = generateNominationId(picked.num);
+      state.done = true;
       renderFormUI();
       return;
     }
     if (Date.now() - state.startedAt < MIN_FILL_MS) {
-      stop();
       state.notice = 'Please take a moment to check your details, then try again.';
       renderFormUI();
       return;
     }
     const wait = rateLeft();
     if (wait) {
-      stop();
       state.notice = 'Too many requests from this browser. Please try again in ' + wait + (wait === 1 ? ' minute.' : ' minutes.');
       renderFormUI();
       return;
@@ -835,17 +859,19 @@
     const now = Date.now();
     state.attempts = [...state.attempts.filter((t) => now - t < RATE.windowMs), now];
     saveAttempts(state.attempts);
-    state.done = kind;
+    state.nominationId = generateNominationId(picked.num);
+    state.done = true;
     state.notice = '';
-    state.copiedSubj = false;
+    state.copiedId = false;
     renderFormUI();
+    window.location.href = buildMailHref(state.f, picked, state.nominationId);
   }
 
   function renderFormUI() {
     const formPane = document.getElementById('awFormPane');
     const donePane = document.getElementById('awDonePane');
     const picked = AWARDS.find((a) => a.num === state.f.cat);
-    const isDone = !!state.done && !!picked;
+    const isDone = !!state.done && !!picked && !!state.nominationId;
 
     if (formPane) formPane.hidden = isDone;
     if (donePane) donePane.hidden = !isDone;
@@ -893,47 +919,30 @@
 
     const readyActions = document.getElementById('awReadyActions');
     const disabledActions = document.getElementById('awDisabledActions');
-    const dlLink = document.getElementById('awDownloadLink');
     if (readyActions) readyActions.hidden = !ok;
     if (disabledActions) disabledActions.hidden = ok;
-    if (dlLink && picked) {
-      dlLink.setAttribute('href', picked.form);
-      dlLink.setAttribute('download', picked.file);
-    }
 
     const gateEl = document.getElementById('awGateLine');
     if (gateEl) {
       gateEl.textContent = state.notice || (ok
-        ? `Ready. Download the form now, or we'll email it to ${state.f.email.trim().toLowerCase()}.`
+        ? 'Ready. Click above to generate your Nomination ID and submit via email.'
         : `${missing} ${missing === 1 ? 'item left to complete' : 'items left to complete'}`);
       gateEl.classList.toggle('is-error', Boolean(state.notice));
     }
 
     if (isDone) {
-      const subject = subjectFor(state.f);
-      const body =
-        'Dear Global ID-Tech Summit Secretariat,\n\n' +
-        'Please find attached our completed nomination form for the award below.\n\n' +
-        'Award: Cat ' + picked.num + ' – ' + picked.title + '\n' +
-        'Organisation: ' + oneLine(state.f.company) + '\n' +
-        'Country: ' + (CC[state.f.country] ? CC[state.f.country].name : '') + '\n' +
-        'Contact person: ' + oneLine(state.f.name) + '\n' +
-        'Email: ' + state.f.email.trim() + '\n' +
-        'Contact number: +' + pr.code + ' ' + state.f.phone.trim() + '\n\n' +
-        'Regards,\n' + oneLine(state.f.name);
-      const mailHref = 'mailto:globalidtechsummit@uidai.net.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      const mailHref = buildMailHref(state.f, picked, state.nominationId);
+      const doneTitle = document.getElementById('awDoneTitle');
+      const doneSub = document.getElementById('awDoneSub');
+      const nomIdEl = document.getElementById('awNominationId');
+      const copyIdBtn = document.getElementById('awCopyIdBtn');
+      const openMailBtn = document.getElementById('awOpenMailBtn');
 
-      document.getElementById('awDoneTitle').textContent = state.done === 'email' ? 'Form on its way' : 'Your form is downloading';
-      document.getElementById('awDoneSub').textContent = `Cat ${picked.num} · ${picked.title}` + (state.done === 'email' ? `. We've sent it to ${state.f.email.trim()}.` : '.');
-      const againEl = document.getElementById('awDoneAgain');
-      if (againEl) {
-        againEl.setAttribute('href', picked.form);
-        againEl.setAttribute('download', picked.file);
-        againEl.textContent = state.done === 'email' ? 'Not in your inbox? Download it here' : "Download didn't start? Download again";
-      }
-      document.getElementById('awDoneSubject').textContent = subject;
-      document.getElementById('awCopySubjBtn').textContent = state.copiedSubj ? 'Copied' : 'Copy';
-      document.getElementById('awOpenMailBtn').setAttribute('href', mailHref);
+      if (doneTitle) doneTitle.textContent = 'Nomination ID generated';
+      if (doneSub) doneSub.textContent = `Cat ${picked.num} · ${picked.title} — ${oneLine(state.f.company)}`;
+      if (nomIdEl) nomIdEl.textContent = state.nominationId;
+      if (copyIdBtn) copyIdBtn.textContent = state.copiedId ? 'Copied' : 'Copy ID';
+      if (openMailBtn) openMailBtn.setAttribute('href', mailHref);
     }
 
     document.querySelectorAll('[data-aw-copy-email]').forEach((btn) => {
@@ -1015,7 +1024,8 @@
     document.getElementById('awModalApply')?.addEventListener('click', () => {
       const num = state.open;
       closeAwardModal();
-      state.done = null;
+      state.done = false;
+      state.nominationId = '';
       state.f.cat = num;
       state.touched.cat = true;
       const catSel = document.getElementById('f-cat');
@@ -1038,7 +1048,6 @@
         if (el.value !== val) el.value = val;
         state.f[key] = val;
         state.notice = '';
-        if (key === 'company') state.copiedSubj = false;
         renderFormUI();
       });
       el.addEventListener('blur', () => {
@@ -1090,7 +1099,6 @@
     catSel?.addEventListener('change', () => {
       state.f.cat = catSel.value;
       state.touched.cat = true;
-      state.copiedSubj = false;
       renderFormUI();
     });
     catSel?.addEventListener('blur', () => {
@@ -1109,18 +1117,18 @@
       if (state.f.cat) openAwardModal(state.f.cat, ev.currentTarget);
     });
 
-    document.getElementById('awDownloadLink')?.addEventListener('click', (ev) => submitForm('download', ev));
-    document.getElementById('awEmailBtn')?.addEventListener('click', (ev) => submitForm('email', ev));
+    document.getElementById('awSubmitBtn')?.addEventListener('click', submitForm);
     document.querySelectorAll('[data-aw-touch-all]').forEach((btn) => {
       btn.addEventListener('click', touchAll);
     });
 
     document.getElementById('awAnotherBtn')?.addEventListener('click', () => {
-      state.done = null;
+      state.done = false;
+      state.nominationId = '';
       state.notice = '';
       state.f.cat = '';
       state.touched.cat = false;
-      state.copiedSubj = false;
+      state.copiedId = false;
       if (catSel) catSel.value = '';
       renderFormUI();
     });
@@ -1135,9 +1143,10 @@
       });
     });
 
-    document.getElementById('awCopySubjBtn')?.addEventListener('click', () => {
-      copyText(subjectFor(state.f), () => {
-        state.copiedSubj = true;
+    document.getElementById('awCopyIdBtn')?.addEventListener('click', () => {
+      if (!state.nominationId) return;
+      copyText(state.nominationId, () => {
+        state.copiedId = true;
         renderFormUI();
       });
     });
